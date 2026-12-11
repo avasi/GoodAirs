@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8ecf4; }
+  #canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; }
+  body.bv-editor .panel { display: none; }  /* con el editor (F10) abierto, su panel ocupa ese lado */
+  .panel { position: fixed; top: 16px; left: 16px; width: 280px; padding: 16px 18px;
+    max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box;
+    background: rgba(8, 11, 20, 0.72); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; }
+  .sub { margin: 4px 0 14px; font-size: 12px; color: #9aa4b8; }
+  .stats { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 13px; }
+  .stats span:nth-child(even) { font-variant-numeric: tabular-nums; text-align: right; }
+  .label { color: #9aa4b8; }
+  .zone { font-size: 15px; font-weight: 600; margin: -4px 0 12px; color: #f2c27a; }
+  .keys { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; color: #9aa4b8; }
+  .keys b { color: #e8ecf4; font-weight: 600; white-space: nowrap; }
+  .hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 16px;
+    background: rgba(8,11,20,0.72); border-radius: 10px; font-size: 14px; pointer-events: none; }
+  .perf { margin-top: 8px; font-size: 11.5px; color: #8f9ab0; line-height: 1.4; }
+  .status { margin-top: 12px; font-size: 12px; color: #c9d2e3; line-height: 1.4; }
+  .clock { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .clock-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  #hour { font-size: 20px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: #f0a050; }
+  .check { font-size: 12px; color: #9aa4b8; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .unsupported { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; font-size: 16px; line-height: 1.5; }
+  .fallo { position: fixed; left: 16px; right: 16px; bottom: 16px; display: none; z-index: 20; padding: 14px 16px;
+    background: rgba(40, 8, 8, 0.92); color: #ffd9d9; font: 12px/1.45 ui-monospace, monospace; border-radius: 8px;
+    max-height: 45vh; overflow: auto; white-space: pre-wrap; user-select: text; }
+  .fallo strong { display: block; font: 600 15px system-ui, sans-serif; margin-bottom: 6px; color: #fff; }
+  .unsupported strong { display: block; font-size: 20px; margin-bottom: 8px; }
+  .credit { margin-top: 8px; font-size: 11px; opacity: 0.7; }
+  .console { position: fixed; right: 16px; bottom: 16px; width: min(560px, 60vw); display: none; z-index: 15;
+    background: rgba(8, 11, 20, 0.9); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px; }
+  .console textarea { width: 100%; height: 130px; box-sizing: border-box; background: #0c1018; color: #d8e0f0;
+    border: 1px solid #2a3348; border-radius: 6px; font: 12.5px/1.45 ui-monospace, monospace; padding: 8px; resize: vertical; }
+  .console .row { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 12px; color: #9aa4b8; }
+  .console button { background: #f0a050; color: #1a1205; border: 0; border-radius: 5px; padding: 5px 12px; font-weight: 600; cursor: pointer; }
+  .console button.sec { background: #2a3348; color: #d8e0f0; }
+  .console pre { max-height: 140px; overflow: auto; margin: 6px 0 0; font: 11.5px/1.4 ui-monospace, monospace; color: #c9d2e3; white-space: pre-wrap; }
+  .console-btn { position: fixed; right: 16px; bottom: 16px; z-index: 14; background: rgba(8,11,20,0.8); color: #d8e0f0;
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .credit a { color: inherit; }
+  /* Pantalla de carga: barra y estado; se va cuando el mundo ya se ve (window.bvReady). */
+  #loading { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; background: radial-gradient(ellipse at 50% 120%, #1c2a4a 0%, #0a0f1c 55%, #04060b 100%);
+    transition: opacity 0.9s ease; }
+  #loading.gone { opacity: 0; pointer-events: none; }
+  #loading .sky { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; opacity: 0.55;
+    background: linear-gradient(to top, #04060b 0%, transparent 100%); }
+  #loading .city { position: absolute; left: 0; right: 0; bottom: 0; height: 26vh; opacity: 0.35; }
+  .load-bar { width: min(460px, 70vw); height: 6px; margin-top: 46px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .load-bar div { height: 100%; width: 0%; border-radius: 3px; background: linear-gradient(90deg, #7ea2e0, #f2c27a);
+    transition: width 0.4s ease; }
+  .load-text { margin-top: 14px; font-size: 13px; color: #9aa4b8; font-variant-numeric: tabular-nums; min-height: 1.4em; text-align: center; max-width: 70vw; }
+  .load-tip { position: absolute; bottom: 7vh; font-size: 13px; color: #6f7a90; text-align: center; max-width: 70vw; }
+  /* Con portada (game/web/loading.jpg): la imagen de fondo y la barra abajo a todo el ancho, con
+     lo bajado, la velocidad y el tiempo que queda debajo, a la izquierda. Sin la imagen queda como antes. */
+  #loading .art { position: absolute; inset: 0; background: center 38% / cover no-repeat; opacity: 0; transition: opacity 0.8s ease; }
+  #loading.with-art .art { opacity: 1; }
+  #loading.with-art .art::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(4,6,11,0.92) 0%, rgba(4,6,11,0.45) 18%, transparent 34%),
+                linear-gradient(to bottom, rgba(4,6,11,0.55) 0%, transparent 22%); }
+  #loading.with-art .city, #loading.with-art .sky { display: none; }
+  #loading.with-art { justify-content: flex-start; }
+  
+  #loading.with-art .load-bar { position: absolute; left: 3vw; right: 3vw; bottom: 7vh; width: auto; height: 4px; margin: 0; }
+  #loading.with-art .load-text { position: absolute; left: 3vw; bottom: calc(7vh - 26px); margin: 0; text-align: left; color: #c9d0dc; max-width: none; }
+  #loading.with-art .load-tip { bottom: calc(7vh + 18px); left: 3vw; right: 3vw; max-width: none; text-align: left; color: #aab3c2; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+<div id="loading">
+  <div class="art" id="loadArt"></div>
+  <svg class="city" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0e1830" d="M0 200V120h40v-30h30v50h25V70h20l5-25 5 25h20v60h30V95h45v45h25V60h35v80h20V100h30v-40l15-30 15 30v40h30v40h40V85h50v55h20V40h10V0h4v40h10v100h30V90h40v50h25V75h45v65h30v-50h35v50h40V60h20v80h30V100h50v40h25V80h40v60h40V110h30v90z"/>
+  </svg>
+  <div class="sky"></div>
+  <div class="load-bar"><div id="loadFill"></div></div>
+  <div class="load-text" id="loadText">Cargando el motor...</div>
+  <div class="load-tip" id="loadTip"></div>
+</div>
+
+<div class="panel">
+  <h1>Demo</h1>
+  <div class="sub">Motor propio en C++ + WebGPU · <span id="version"></span></div>
+  <div class="zone" id="zone">-</div>
+  <label class="check" style="display:block;margin:6px 0 8px;font-size:13px">Ir a
+    <select id="goto" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:13px;max-width:210px">
+      <option value="">elegí un lugar...</option>
+    </select>
+  </label>
+  <div class="stats">
+    <span class="label">Cuadros por segundo</span><span id="fps">-</span>
+    <span class="label">Tiempo por frame</span><span id="avg">-</span>
+    <span class="label">Peor frame (1 s)</span><span id="max">-</span>
+  </div>
+  <div class="status" id="status">Cargando el motor...</div>
+  <div class="clock">
+    <div class="clock-row"><span class="label">Hora en la ciudad</span><span id="hour">--:--</span></div>
+    <input type="range" id="slider" min="0" max="1000" value="500">
+    <label class="check"><input type="checkbox" id="auto"> Que pase el tiempo solo (1 día = 48 minutos)</label>
+    <label class="check">Volumen <input type="range" id="volumen" min="0" max="100" step="1" value="80"> <span id="volnum">80</span></label>
+    <label class="check"><input type="checkbox" id="mute"> Silencio</label>
+    <label class="check"><input type="checkbox" id="contacto" checked> Sombras de contacto (finas, en pantalla)</label>
+    <label class="check"><input type="checkbox" id="dinres" checked> Resolución dinámica (escena entre 60% y 100%, reconstruida por el TAA, si la GPU no llega a 60)</label>
+    <label class="check"><input type="checkbox" id="desenfoque" checked> Desenfoque de movimiento (por objeto: el auto que manejás queda nítido)</label>
+    <label style="display:block;margin:5px 0">Curva de tonos <select id="tonos" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="1" selected>ACES</option>
+      <option value="0">AgX</option>
+      <option value="2">Hable</option>
+    </select></label>
+    <label style="display:block;margin:5px 0">Luz global con sondas <select id="luzglobal" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="0" selected>apagada</option>
+      <option value="1">baja (integradas)</option>
+      <option value="2">media</option>
+      <option value="3">alta</option>
+    </select></label>
+    <label style="display:block;margin:5px 0">Reflejos trazados (con luz global) <select id="reflejos" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="0" selected>apagados</option>
+      <option value="1">baja</option>
+      <option value="2">media</option>
+      <option value="3">alta</option>
+    </select></label>
+    <label style="display:block;margin:5px 0"><input type="checkbox" id="gicampo"> Sondas trazadas por el campo de distancia</label>
+    <label style="display:block;margin:5px 0">Niebla volumétrica (celdas) <select id="froxels" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="0" selected>apagada (luz volumétrica de antes)</option>
+      <option value="1">baja</option>
+      <option value="2">media</option>
+      <option value="3">alta</option>
+    </select></label>
+    <label style="display:block;margin:5px 0"><input type="checkbox" id="sondaspantalla"> Sondas en pantalla (luz global de cerca, con luz global)</label>
+    <label style="display:block;margin:5px 0">Escalado <select id="escalado" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="0" selected>TAA (resolución dinámica)</option>
+      <option value="0.77">TSR, escena al 77%</option>
+      <option value="0.67">TSR, escena al 67%</option>
+      <option value="0.5">TSR, escena al 50%</option>
+    </select></label>
+    <label class="check"><input type="checkbox" id="sombrasvirt"> Sombras virtuales del sol (nítidas cerca, hasta 1 km)</label>
+    <label class="check"><input type="checkbox" id="ciudadclusters"> Ciudad por clusters (como Nanite; la primera vez baja la ciudad cocinada) <span id="ciudadclustersestado" style="color:#8a94a8"></span></label>
+    <label class="check"><input type="checkbox" id="capas"> Materiales en capas: laca y escamas en los autos (recarga la página)</label>
+    <label style="display:block;margin:5px 0">Ritmo <select id="ritmo" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+      <option value="0" selected>Automático (60, o 30 parejos si no llega)</option>
+      <option value="1">60 por segundo</option>
+      <option value="2">30 por segundo</option>
+      <option value="3">Sin tope</option>
+    </select></label>
+    <button id="comparar" style="margin:4px 0;background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px;padding:3px 8px;cursor:pointer">Comparar ajustes de gráficos (unos 4 min)</button>
+    <button id="bench" style="margin:4px 0;background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px;padding:3px 8px;cursor:pointer">Prueba de rendimiento (1 min)</button>
+    <button id="benchscale" style="margin:4px 0;background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px;padding:3px 8px;cursor:pointer">Prueba de escala (150 autos, 30 chocados)</button>
+    <div id="benchout" style="display:none;font-size:11px;line-height:1.45;color:#aab4c8;background:#10141e;border:1px solid #2a3244;border-radius:4px;padding:6px 8px;margin:2px 0 6px;user-select:text"></div>
+    <label class="check">Niebla <input type="range" id="niebla" min="0" max="2" step="0.05" value="0.6"></label>
+    <label class="check">Neblina con rayos de sol <input type="range" id="rayos" min="0" max="1.5" step="0.05" value="1"></label>
+    <label class="check">Rayos X
+      <select id="xray" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+        <option value="0">apagado</option>
+        <option value="1">cantidad de luces</option>
+        <option value="2">solo la luz</option>
+        <option value="3">normales</option>
+        <option value="4">luz rebotada</option>
+        <option value="5">sombras</option>
+        <option value="6">maqueta (todo blanco)</option>
+      </select>
+    </label>
+    <div class="check" style="display:block;margin-top:4px;opacity:0.6;font-size:11px">Árboles: "Realistic Game-Ready Tree Models" de <a href="https://sketchfab.com/3d-models/realistic-game-ready-tree-models-707084bf06ba4e3294f04ec5afdf8f08" target="_blank" style="color:inherit">syedmutawasimali28</a> (CC-BY-4.0)</div>
+    <details class="check" style="display:block;margin-top:4px">
+      <summary style="cursor:pointer">Pasto 3D</summary>
+      <label class="check"><input type="checkbox" class="grass" data-k="0" checked> Prendido</label>
+      <label class="check"><input type="checkbox" class="grass" data-k="1" checked> Hojas cerca (LOD0)</label>
+      <label class="check"><input type="checkbox" class="grass" data-k="2" checked> Matas lejos (LOD1)</label>
+      <label class="check">Densidad <input type="range" class="grass" data-k="3" min="0.1" max="2" step="0.05" value="1"></label>
+      <label class="check">Presupuesto (miles) <input type="range" class="grass" data-k="12" min="50" max="600" step="10" value="300"></label>
+      <label class="check">Densidad completa hasta (m) <input type="range" class="grass" data-k="13" min="1" max="20" step="0.5" value="4"></label>
+      <label class="check">Caída con la distancia <input type="range" class="grass" data-k="14" min="0.75" max="2.5" step="0.05" value="2"></label>
+      <label class="check">Fin LOD0 (m) <input type="range" class="grass" data-k="4" min="5" max="40" step="1" value="15"></label>
+      <label class="check">Fin del pasto (m) <input type="range" class="grass" data-k="5" min="10" max="48" step="1" value="45"></label>
+      <label class="check">Alto <input type="range" class="grass" data-k="6" min="0.5" max="5" step="0.1" value="1"></label>
+      <label class="check">Matas <input type="range" class="grass" data-k="7" min="0" max="1" step="0.05" value="0.35"></label>
+      <label class="check">Viento <input type="range" class="grass" data-k="8" min="0" max="1.5" step="0.05" value="0.35"></label>
+      <label class="check">Ráfagas <input type="range" class="grass" data-k="9" min="0" max="2" step="0.05" value="0.25"></label>
+      <label class="check">Contraluz <input type="range" class="grass" data-k="10" min="0" max="2" step="0.05" value="0.35"></label>
+      <label class="check">Ver
+        <select class="grass" data-k="11" style="background:#1a2030;color:#c8d0e0;border:1px solid #333c50;border-radius:4px;font-size:12px">
+          <option value="0">normal</option><option value="1">tiles</option><option value="2">densidad</option>
+          <option value="3">seco</option><option value="4">tinte</option><option value="5">solo terreno</option>
+          <option value="6">solo pasto 3D</option><option value="7">sin luz (terreno y hojas)</option>
+        </select>
+      </label>
+    </details>
+  </div>
+  <div class="keys">
+    <b>Clic</b><span>tomar el control</span>
+    <b>W A S D</b><span>caminar / manejar</span>
+    <b>Shift</b><span>correr</span>
+    <b>Espacio</b><span>saltar / freno de mano</span>
+    <b>F</b><span>subir o bajar de un auto o un avión</span>
+    <b>R</b><span>lluvia sí / no</span>
+    <b>M</b><span>misión de prueba (script)</span>
+    <b>Mouse / flechas</b><span>cámara</span>
+    <b>Rueda</b><span>acercar o alejar</span>
+    <b>Esc</b><span>soltar el mouse</span>
+    <b>F10</b><span>editor: ajustes en vivo, mover luces y objetos, poner piezas, guardar</span>
+    <b>Avión</b><span>W/S empuje · flechas palanca (izq./der. inclinan y giran, soltar endereza) · A/D timón · botón derecho + mouse: palanca · clic o Espacio: misil</span>
+  </div>
+  <button id="logBtn" style="margin-top:8px;width:100%;padding:6px;font-size:12px;cursor:pointer">Bajar el registro del juego (para mandarlo si algo sale mal)</button>
+  <details style="margin-top:8px"><summary style="cursor:pointer;font-size:11.5px;color:#8f9ab0">Datos técnicos (para depurar)</summary>
+  <div class="perf" id="perf"></div>
+  </details>
+  <div class="credit">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)</div>
+</div>
+
+<div class="fallo" id="fallo"></div>
+<button class="console-btn" id="consoleBtn">Consola de scripts</button>
+<div class="console" id="console">
+  <textarea id="code" spellcheck="false">// Scripts del motor (docs/SCRIPTS.md). Ctrl+Enter corre.
+var yo = Player.ped();
+var auto = Vehicle.spawn("car4", Entity.position(yo) + Entity.forward(yo) * 6.0, Entity.heading(yo));
+print(Vehicle.displayName("car4"), ": ", Vehicle.handling(auto, "mass"), " kg, ", Vehicle.handling(auto, "engineTorque"), " Nm");</textarea>
+  <div class="row"><button id="run">Correr</button><button class="sec" id="natives">Ver comandos</button>
+    <button class="sec" id="closeConsole">Cerrar</button><span>Lenguaje y comandos: docs/SCRIPTS.md</span></div>
+  <pre id="out"></pre>
+</div>
+<div class="hint" id="hint">Hacé clic en la ciudad para jugar</div>
+
+<div class="unsupported" id="unsupported">
+  <div><strong>Este navegador no tiene WebGPU</strong>
+  Probá con Chrome o Edge actualizados en la compu, o Safari 26 en adelante.</div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let userDragging = false;
+
+  function phaseToHour(p) {
+    const minutes = Math.floor(p * 24 * 60);
+    const h = String(Math.floor(minutes / 60)).padStart(2, '0');
+    const m = String(minutes % 60).padStart(2, '0');
+    return h + ':' + m;
+  }
+
+  // El motor llama a estas dos funciones desde C++ (EM_ASM).
+  // Si el motor se cae o se traba, mostrarlo en pantalla con el ultimo registro (para poder reportarlo).
+  const registro = [];
+  let ultimoFrame = 0, fallo = false;
+  const anotar = (t) => { registro.push(t); if (registro.length > 40) registro.shift(); };
+  const mostrarFallo = (titulo, detalle) => {
+    if (fallo) return;
+    fallo = true;
+    const el = $('fallo');
+    el.innerHTML = '<strong></strong>';
+    el.querySelector('strong').textContent = titulo + ' (seleccioná este texto y pasámelo)';
+    el.appendChild(document.createTextNode((detalle ? detalle + '\n\n' : '') + registro.slice(-15).join('\n') +
+      '\n\n' + navigator.userAgent + '\n' + ($('perf').textContent || '')));
+    el.style.display = 'block';
+    if (document.pointerLockElement) document.exitPointerLock();
+  };
+  // El navegador rechaza el bloqueo del mouse si se pide justo despues de soltarlo (Esc y click
+  // enseguida): no es una caida, alcanza con volver a hacer click.
+  const esBloqueoMouse = (r) => /pointer ?lock/i.test(String(r && (r.message || r)));
+  window.bvGpuError = () => setTimeout(() => mostrarFallo('Error de la GPU', ''), 0);
+  // Que pipeline se estaba armando cuando se cae la GPU: el error del compilador de Metal no dice cual.
+  // Se anota cada shader (su primera linea de comentario o sus primeros caracteres) y cada pipeline.
+  window.bvPipelines = [];
+  if (window.GPUDevice) {
+    const nombreShader = new WeakMap(), codigoShader = new WeakMap();
+    window.codigoShaderDe = (m) => codigoShader.get(m);
+    // Layouts explicitos: se anota con que se armo cada uno, asi un pipeline con layout propio tambien se
+    // graba y se precompila (un layout igual, armado con lo anotado, es compatible: WebGPU compara los
+    // bind group layouts por contenido, no por objeto).
+    const entradasBgl = new WeakMap();
+    window.layoutSerial = new WeakMap();
+    const bglOrig = GPUDevice.prototype.createBindGroupLayout;
+    GPUDevice.prototype.createBindGroupLayout = function (d) {
+      const l = bglOrig.call(this, d);
+      try { entradasBgl.set(l, JSON.parse(JSON.stringify((d && d.entries) || []))); } catch (e) {}
+      return l;
+    };
+    const plOrig = GPUDevice.prototype.createPipelineLayout;
+    GPUDevice.prototype.createPipelineLayout = function (d) {
+      const l = plOrig.call(this, d);
+      const grupos = ((d && d.bindGroupLayouts) || []).map((g) => g ? entradasBgl.get(g) : null);
+      if (grupos.every((g) => g !== undefined)) layoutSerial.set(l, grupos);
+      return l;
+    };
+    const shaderOrig = GPUDevice.prototype.createShaderModule;
+    GPUDevice.prototype.createShaderModule = function (d) {
+      // El mismo codigo que ya se precompilo: el mismo modulo (asi sus pipelines salen del cache).
+      const pre = d && shaderPrecalentado.get(String(d.code || ''));
+      const m = pre ? pre[1] : shaderOrig.call(this, d);
+      const code = String(d && d.code || '');
+      const coment = (code.match(/\/\/\s*([^\n]{4,80})/) || [])[1];
+      nombreShader.set(m, (d && d.label) || coment || code.slice(0, 60).replace(/\s+/g, ' '));
+      codigoShader.set(m, code);
+      return m;
+    };
+    // Cada pipeline se arma dentro de un error scope propio: el error de compilacion vuelve en el scope
+    // del pipeline que lo causo, asi se sabe cual fue aunque Chrome compile un rato despues de pedirlo.
+    // (La v136 pedia cada pipeline dos veces para saberlo y eso duplicaba el trabajo del compilador.)
+    window.bvPipesConError = [];
+    window.bvPipesSinRespuesta = new Map();
+    let nPipe = 0;
+    const nombrePipe = (tipo, d) => {
+      const st = d && (d.vertex || d.compute);
+      return tipo + ' ' + ((d && d.label) || '') + ' [' + (st && nombreShader.get(st.module) || '?') + ' :: ' +
+        (st && st.entryPoint || '') + (d && d.fragment ? ' / ' + (d.fragment.entryPoint || '') : '') + ']';
+    };
+    window.nombrePipeDe = (tipo, d) => nombrePipe(tipo, d);
+    const anotarPipe = (tipo, d) => {
+      const nombre = nombrePipe(tipo, d);
+      bvPipelines.push(nombre);
+      if (bvPipelines.length > 6) bvPipelines.shift();
+      return nombre;
+    };
+    const conScope = (dev, nombre, crear) => {
+      const id = ++nPipe;
+      bvPipesSinRespuesta.set(id, nombre);
+      dev.pushErrorScope('internal');
+      dev.pushErrorScope('validation');
+      const r = crear();
+      const fin = (tipoErr) => (e) => {
+        if (e) bvPipesConError.push(nombre + ' -> ' + tipoErr + ': ' + String(e.message || e).split('\n')[0]);
+      };
+      dev.popErrorScope().then(fin('validacion'), () => {});
+      dev.popErrorScope().then((e) => { fin('interno')(e); bvPipesSinRespuesta.delete(id); }, () => {});
+      return r;
+    };
+    // Un layout explicito que no se pudo anotar no se graba ni se busca en lo precompilado.
+    const conLayoutRaro = (d) => d.layout && d.layout !== 'auto' && !layoutSerial.has(d.layout);
+    const precompilado = (tipo, d) => {
+      if (!bvPrecalentados.size || conLayoutRaro(d)) return null;
+      const st = d.vertex || d.compute;
+      const v = st && shaderPrecalentado.get(codigoShader.get(st.module) || '');
+      const f = d.fragment ? shaderPrecalentado.get(codigoShader.get(d.fragment.module) || '') : null;
+      if (!v || (d.fragment && !f)) return null;
+      return bvPrecalentados.get(clavePipe(tipo, sinObjetos(d), v[0], f ? f[0] : -1)) || null;
+    };
+    // Pipelines que el navegador compilo de forma sincronica despues del arranque: cada uno traba un cuadro.
+    window.bvPipesSincronicos = { total: 0, nombres: [] };
+    for (const [fn, tipo] of [['createRenderPipeline', 'dibujo'], ['createComputePipeline', 'compute']]) {
+      const orig = GPUDevice.prototype[fn];
+      GPUDevice.prototype[fn] = function (d) {
+        let recGrabado = null;
+        if (GRABAR && !conLayoutRaro(d)) {
+          recGrabado = grabarPipe(tipo, d);
+          if (recGrabado) grabados.push(recGrabado);
+        }
+        const nombre = anotarPipe(tipo, d);
+        // Ya precompilado (pipelines.json): se devuelve ese, sin compilar de nuevo.
+        const hit = precompilado(tipo, d);
+        if (hit) { bvPrecalentado.usados = (bvPrecalentado.usados || 0) + 1; return hit; }
+        if (carga.listo) {
+          bvPipesSincronicos.total++;
+          bvPipesSincronicos.nombres.push(nombre);
+          if (bvPipesSincronicos.nombres.length > 20) bvPipesSincronicos.nombres.shift();
+          anotar('Pipeline sincronico en pleno juego: ' + nombre);
+        }
+        const r = conScope(this, nombre, () => orig.call(this, d));
+        if (recGrabado) recDePipe.set(r, recGrabado);
+        return r;
+      };
+      // La version asincronica (render/PipelineCache.h: lo que el motor prende en pleno juego): si ya esta
+      // precompilado llega enseguida, sin compilar; si no, la compila el navegador sin trabar el cuadro.
+      const fnAsync = fn + 'Async', origAsync = GPUDevice.prototype[fnAsync];
+      GPUDevice.prototype[fnAsync] = function (d) {
+        let recGrabado = null;
+        if (GRABAR && !conLayoutRaro(d)) {
+          recGrabado = grabarPipe(tipo, d);
+          if (recGrabado) grabados.push(recGrabado);
+        }
+        const hit = precompilado(tipo, d);
+        if (hit) { bvPrecalentado.usados = (bvPrecalentado.usados || 0) + 1; return Promise.resolve(hit); }
+        const pr = origAsync.call(this, d);
+        if (recGrabado) pr.then((r) => recDePipe.set(r, recGrabado), () => {});
+        return pr;
+      };
+    }
+  }
+  // ?probar=pipelines: en vez del juego, compila cada pipeline de pipelines.json solo, en una placa
+  // nueva cada uno, y muestra cuales andan; asi se ve en una sola pasada cual tira abajo al compilador.
+  const PROBAR = /[?&]probar=pipelines/.test(location.search);
+  const grabados = [];
+  const recDePipe = new WeakMap();  // pipeline -> lo grabado de el (?grabar=pipelines)
+  // ---- Shaders precompilados (pipelines.json, formato bv-pipelines-2; se lee tambien el 1). tools/record_pipelines.py
+  // carga la pagina con ?grabar=pipelines y guarda cada pipeline que arma el juego (descriptor y
+  // codigo). Al arrancar, antes de darle la placa al motor, la pagina los compila todos con la API
+  // asincronica (en otro hilo del proceso de la GPU, de a uno): cuando el motor los pide igual de
+  // forma sincronica ya estan hechos. Sin esto, en Chrome con Metal (Mac) la tanda de pipelines
+  // sincronicos de la carga tenia al proceso de la GPU bloqueado mas de 20 s y se caia ("internal
+  // error"), aunque cada shader solo compila bien.
+  const GRABAR = /[?&]grabar=pipelines/.test(location.search);
+  // Al grabar: que salidas de cada pipeline van a la pantalla. Se sigue la textura del canvas
+  // (getCurrentTexture -> createView -> beginRenderPass) hasta el setPipeline de esa pasada; solo esas
+  // salidas se guardan como '$surface' (en una Mac el formato de la pantalla es otro y el resto, como
+  // el gbuffer rgba8unorm, tiene que quedar igual o el precompilado no coincide con lo que pide el motor).
+  if (GRABAR && window.GPUCanvasContext) {
+    const texPantalla = new WeakSet(), vistaPantalla = new WeakSet(), salidasDePasada = new WeakMap();
+    const cur = GPUCanvasContext.prototype.getCurrentTexture;
+    GPUCanvasContext.prototype.getCurrentTexture = function () { const t = cur.call(this); texPantalla.add(t); return t; };
+    const vista = GPUTexture.prototype.createView;
+    GPUTexture.prototype.createView = function (d) { const v = vista.call(this, d); if (texPantalla.has(this)) vistaPantalla.add(v); return v; };
+    const pasada = GPUCommandEncoder.prototype.beginRenderPass;
+    GPUCommandEncoder.prototype.beginRenderPass = function (d) {
+      const e = pasada.call(this, d);
+      const idx = ((d && d.colorAttachments) || []).map((a, i) => (a && vistaPantalla.has(a.view)) ? i : -1).filter((i) => i >= 0);
+      if (idx.length) salidasDePasada.set(e, idx);
+      return e;
+    };
+    const poner = GPURenderPassEncoder.prototype.setPipeline;
+    GPURenderPassEncoder.prototype.setPipeline = function (pl) {
+      const idx = salidasDePasada.get(this), rec = idx && recDePipe.get(pl);
+      if (rec) { rec.pantalla = rec.pantalla || new Set(); for (const i of idx) rec.pantalla.add(i); }
+      return poner.call(this, pl);
+    };
+  }
+  // tools/record_pipelines.py marca el fin del arranque: lo que se arma despues (prendiendo cada opcion del
+  // render) son las variantes, que la pagina precompila en segundo plano con el juego andando.
+  let finArranque = -1;
+  window.bvMarcarArranque = () => { finArranque = grabados.length; };
+  window.bvGrabadosCuenta = () => grabados.length;
+  window.bvPipelinesGrabados = () => {
+    const shaders = [], idx = new Map(), vistos = new Set();
+    const id = (c) => { if (!idx.has(c)) { idx.set(c, shaders.length); shaders.push(c); } return idx.get(c); };
+    const pipelines = [], variantes = [];
+    grabados.forEach((r, n) => {
+      const d = JSON.parse(JSON.stringify(r.desc));
+      ((d.fragment && d.fragment.targets) || []).forEach((t, i) => { if (t && r.pantalla && r.pantalla.has(i)) t.format = '$surface'; });
+      const p = { tipo: r.tipo, nombre: r.nombre, desc: d, v: id(r.vcode), f: r.fcode ? id(r.fcode) : -1 };
+      // Uno por pipeline distinto (el motor arma algunos varias veces con el mismo descriptor).
+      const k = clavePipe(p.tipo, d, p.v, p.f);
+      if (vistos.has(k)) return;
+      vistos.add(k);
+      (finArranque >= 0 && n >= finArranque ? variantes : pipelines).push(p);
+    });
+    return JSON.stringify({ format: 'bv-pipelines-2', shaders, pipelines, variantes });
+  };
+  // Clave de un pipeline: su descriptor sin el nombre, con cada shader por su numero en la lista.
+  const clavePipe = (tipo, desc, v, f) => {
+    const d = Object.assign({}, desc);
+    delete d.label;
+    return JSON.stringify([tipo, d, v, f]);
+  };
+  window.bvPrecalentados = new Map();  // clave -> pipeline ya compilado
+  const shaderPrecalentado = new Map();  // codigo -> [numero, modulo]
+  window.bvPrecalentado = { total: 0, hechos: 0, fallados: 0, ms: 0 };
+  async function precalentar(dev) {
+    let lista;
+    try {
+      const r = await fetch(BV_VERSION.startsWith('__') ? 'pipelines.json' : 'pipelines.json?v=' + encodeURIComponent(BV_VERSION));
+      if (!r.ok) return;
+      lista = await r.json();
+      if (!lista || (lista.format !== 'bv-pipelines-1' && lista.format !== 'bv-pipelines-2')) return;
+    } catch (e) { return; }
+    const sup = navigator.gpu.getPreferredCanvasFormat();
+    const mods = new Map();
+    const mod = (i) => {
+      if (!mods.has(i)) {
+        const m = dev.createShaderModule({ code: lista.shaders[i] });
+        mods.set(i, m);
+        shaderPrecalentado.set(lista.shaders[i], [i, m]);
+      }
+      return mods.get(i);
+    };
+    // Las variantes (lo que se arma al prender cada opcion del render) quedan para despues del arranque. Con
+    // ?variantes=arranque van con las del arranque, antes del juego (pruebas: en SwiftShader, con el juego
+    // andando, la compilacion asincronica en segundo plano tarda minutos por pipeline).
+    const todas = VARIANTES_AL_ARRANCAR ? lista.pipelines.concat(lista.variantes || []) : lista.pipelines;
+    if (!VARIANTES_AL_ARRANCAR) variantesPendientes = { dev, lista, mod, sup };
+    const est = window.bvPrecalentado;
+    est.total = todas.length;
+    const t0 = performance.now();
+    let perdido = false;
+    dev.lost.then(() => { perdido = true; });
+    for (const p of todas) {
+      if (perdido) break;
+      $('status').textContent = 'Preparando los shaders para tu placa (' + (est.hechos + est.fallados + 1) + ' de ' + est.total + ')...';
+      try {
+        await precompilarUno(dev, p, mod, sup);
+        est.hechos++;
+      } catch (e) { est.fallados++; console.warn('No se pudo precompilar ' + p.nombre + ': ' + (e && e.message)); }
+    }
+    est.ms = performance.now() - t0;
+    console.log('[pagina] Shaders precompilados: ' + est.hechos + ' de ' + est.total + ' en ' + (est.ms / 1000).toFixed(1) + ' s' +
+      (est.fallados ? ' (' + est.fallados + ' no se pudieron)' : ''));
+  }
+  // Un pipeline de la lista: el descriptor grabado con sus shaders (y su layout, si era explicito).
+  const layoutsArmados = new Map();  // serial -> GPUPipelineLayout
+  async function precompilarUno(dev, p, mod, sup) {
+    const d = JSON.parse(JSON.stringify(p.desc));
+    for (const t of (d.fragment && d.fragment.targets) || []) if (t && t.format === '$surface') t.format = sup;
+    const clave = clavePipe(p.tipo, d, p.v, p.f);
+    if (bvPrecalentados.has(clave)) return;
+    if (d.layout && d.layout.$layout) {
+      const k = JSON.stringify(d.layout.$layout);
+      if (!layoutsArmados.has(k)) {
+        layoutsArmados.set(k, dev.createPipelineLayout({ bindGroupLayouts: d.layout.$layout.map((e) =>
+          e ? dev.createBindGroupLayout({ entries: e }) : null) }));
+      }
+      d.layout = layoutsArmados.get(k);
+    } else d.layout = 'auto';
+    let pipe;
+    if (p.tipo === 'compute') { d.compute.module = mod(p.v); pipe = await dev.createComputePipelineAsync(d); }
+    else {
+      d.vertex.module = mod(p.v);
+      if (d.fragment) d.fragment.module = mod(p.f);
+      pipe = await dev.createRenderPipelineAsync(d);
+    }
+    bvPrecalentados.set(clave, pipe);
+  }
+  // Variantes en segundo plano, con el juego andando: de a una, y cada una despues de un cuadro dibujado,
+  // para que el proceso de la GPU nunca tenga mas de una compilacion encima (compila en otro hilo; lo
+  // unico que queda en el cuadro es analizar el modulo, un modulo nuevo por cuadro como mucho). Si el
+  // motor pide una antes de que llegue, la compila el navegador con la API asincronica (PipelineCache).
+  let variantesPendientes = null;
+  const VARIANTES_AL_ARRANCAR = /[?&]variantes=arranque/.test(location.search);
+  window.bvVariantes = null;
+  async function precalentarVariantes() {
+    const vp = variantesPendientes;
+    if (!vp || !(vp.lista.variantes || []).length) return;
+    variantesPendientes = null;
+    const est = window.bvVariantes = { total: vp.lista.variantes.length, hechos: 0, fallados: 0, ms: 0, listo: false, peorCuadro: 0 };
+    const cuadro = () => new Promise((res) => requestAnimationFrame((t) => res(t)));
+    let perdido = false;
+    vp.dev.lost.then(() => { perdido = true; });
+    const t0 = performance.now();
+    // El cuadro mas largo mientras tanto, medido aparte (cada requestAnimationFrame).
+    let ultimo = performance.now();
+    const medir = (t) => { est.peorCuadro = Math.max(est.peorCuadro, t - ultimo); ultimo = t; if (!est.listo) requestAnimationFrame(medir); };
+    requestAnimationFrame(medir);
+    await cuadro();
+    for (const p of vp.lista.variantes) {
+      if (perdido) break;
+      const nuevos = [p.v, p.f].filter((i) => i >= 0 && !shaderPrecalentado.has(vp.lista.shaders[i]));
+      try {
+        await precompilarUno(vp.dev, p, vp.mod, vp.sup);
+        est.hechos++;
+      } catch (e) { est.fallados++; console.warn('No se pudo precompilar la variante ' + p.nombre + ': ' + (e && e.message)); }
+      // Un cuadro entre una y otra (dos si hubo un modulo nuevo: analizarlo es trabajo del cuadro).
+      for (let k = nuevos.length ? 2 : 1; k > 0; k--) await cuadro();
+    }
+    est.ms = performance.now() - t0;
+    est.listo = true;
+    console.log('[pagina] Variantes precompiladas en segundo plano: ' + est.hechos + ' de ' + est.total + ' en ' +
+      (est.ms / 1000).toFixed(1) + ' s, cuadro mas largo mientras tanto ' + est.peorCuadro.toFixed(0) + ' ms' +
+      (est.fallados ? ' (' + est.fallados + ' no se pudieron)' : ''));
+  }
+  if (window.GPUAdapter && !PROBAR && !GRABAR) {
+    const reqOrig = GPUAdapter.prototype.requestDevice;
+    let yaPrecalento = false;
+    GPUAdapter.prototype.requestDevice = async function (desc) {
+      const dev = await reqOrig.call(this, desc);
+      if (!yaPrecalento) { yaPrecalento = true; await precalentar(dev); }
+      return dev;
+    };
+  }
+  const sinObjetos = (o) => JSON.parse(JSON.stringify(o, (k, v) => {
+    if (v && typeof v === 'object' && v instanceof GPUPipelineLayout) {
+      const l = window.layoutSerial && layoutSerial.get(v);
+      return l ? { $layout: l } : undefined;
+    }
+    return (v && typeof v === 'object' && v instanceof GPUShaderModule) ? undefined : v;
+  }));
+  function grabarPipe(tipo, d) {
+    try {
+      const st = d.vertex || d.compute;
+      const vcode = st && codigoShaderDe(st.module), fcode = d.fragment && codigoShaderDe(d.fragment.module);
+      if (!vcode) return null;
+      return { tipo, nombre: nombrePipeDe(tipo, d), desc: sinObjetos(d), vcode, fcode };
+    } catch (e) { console.warn('grabarPipe', e); return null; }
+  }
+  // Las mismas extensiones que pide el juego a la placa.
+  const EXT_JUEGO = ['timestamp-query', 'texture-compression-bc', 'indirect-first-instance'];
+  async function probarUno(lista, p, vcode, fsEntry) {
+    const ad = await navigator.gpu.requestAdapter();
+    if (!ad) return 'SIN PLACA (el navegador ya no da WebGPU)';
+    const dev = await ad.requestDevice({ requiredFeatures: EXT_JUEGO.filter((f) => ad.features.has(f)) });
+    const perdida = dev.lost.then((i) => 'SE PERDIO LA GPU: ' + String(i.message).slice(0, 6000));
+    const d = JSON.parse(JSON.stringify(p.desc));
+    const sup = navigator.gpu.getPreferredCanvasFormat();
+    for (const t of (d.fragment && d.fragment.targets) || []) if (t && t.format === '$surface') t.format = sup;
+    d.layout = 'auto';
+    const vm = dev.createShaderModule({ code: vcode });
+    let pipe;
+    if (p.tipo === 'compute') { d.compute.module = vm; pipe = dev.createComputePipelineAsync(d); }
+    else {
+      d.vertex.module = vm;
+      if (d.fragment) d.fragment.module = (p.f === p.v || fsEntry) ? vm : dev.createShaderModule({ code: lista.shaders[p.f] });
+      if (fsEntry) d.fragment.entryPoint = fsEntry;
+      pipe = dev.createRenderPipelineAsync(d);
+    }
+    const r = await Promise.race([pipe.then(() => 'bien', (e) => 'FALLO: ' + String(e && e.message || e).slice(0, 6000)),
+      perdida, new Promise((res) => setTimeout(() => res('COLGADO (mas de 60 s)'), 60000))]);
+    try { dev.destroy(); } catch (e) {}
+    return r;
+  }
+  async function probarPipelines() {
+    const caja = document.createElement('pre');
+    caja.style.cssText = 'position:fixed;left:10px;top:10px;right:10px;max-height:90vh;overflow:auto;z-index:99999;' +
+      'background:#111;color:#eee;padding:12px;font:13px monospace;white-space:pre-wrap;border:2px solid #fc0;user-select:text';
+    document.body.appendChild(caja);
+    const dice = (t) => { caja.textContent += t + '\n'; };
+    $('status').textContent = 'Probando los shaders uno por uno...';
+    let lista;
+    try { lista = await (await fetch('pipelines.json?v=' + encodeURIComponent(BV_VERSION))).json(); }
+    catch (e) { dice('No se pudo bajar pipelines.json: ' + e); return; }
+    const ad0 = await navigator.gpu.requestAdapter();
+    const info = (ad0 && ad0.info) || {};
+    dice('Prueba de los ' + lista.pipelines.length + ' pipelines, cada uno solo en una placa nueva\n' + navigator.userAgent +
+      '\nPlaca: ' + [info.vendor, info.architecture, info.device, info.description].filter(Boolean).join(' / ') + '\n');
+    const malos = [];
+    let caidas = 0;
+    const pruebas = lista.pipelines.map((p) => [p.nombre + ' [' + p.tipo + ']', p, lista.shaders[p.v]]);
+    // Variantes de los dos que se caian en Metal (transparencia e impostores).
+    const tr = lista.pipelines.find((p) => /Escena: transparencia/.test(p.nombre));
+    const im = lista.pipelines.find((p) => /Escena: impostores/.test(p.nombre));
+    const variantes = [];
+    // Por si el descarte al final tampoco alcanza: los dos sin ningun discard.
+    const sinDiscard = (c) => c.replace(/\n    if \(!visible\) \{ discard; \}\n/g, '\n');
+    if (tr) variantes.push(['TRANSPARENCIA sin discard', tr, sinDiscard(lista.shaders[tr.v])]);
+    if (im) variantes.push(['IMPOSTOR sin discard', im, sinDiscard(lista.shaders[im.v])]);
+    for (const [n, p, code] of variantes) if (code) pruebas.push([n, p, code]);
+    for (const [i, [nombre, p, vcode, fsEntry]] of pruebas.entries()) {
+      $('status').textContent = 'Probando ' + (i + 1) + ' de ' + pruebas.length + '...';
+      const t0 = performance.now();
+      let r;
+      try { r = await probarUno(lista, p, vcode, fsEntry); } catch (e) { r = 'ERROR: ' + String(e && e.message || e).split('\n')[0]; }
+      dice((i + 1) + '. ' + nombre + ': ' + r + ' (' + ((performance.now() - t0) / 1000).toFixed(1) + ' s)');
+      if (r !== 'bien') malos.push(nombre);
+      if (/PERDIO|SIN PLACA/.test(r) && ++caidas >= 3) { dice('\nSe cayo la GPU 3 veces: corto aca para que Chrome no apague WebGPU.'); break; }
+      await new Promise((res) => setTimeout(res, 300));
+    }
+    dice('\n' + (malos.length ? 'Fallaron: ' + malos.join(', ') : 'Anduvieron todos.') + '\nListo. Seleccioná todo este cuadro y pasámelo.');
+    $('status').textContent = 'Prueba terminada';
+  }
+
+  // ?sinao=1: sin SSAO ni luz rebotada (BV_NO_SSAO), para comparar. La v137 lo dejaba prendido solo
+  // en las Mac donde se colgaba el compilador; ya no hace falta y se borra lo que haya quedado guardado.
+  const sinAo = /[?&]sinao=1/.test(location.search);
+  try { localStorage.removeItem('bvSinAo'); } catch (e) {}
+  const reintentarGpu = (t) => {
+    if (!/internal error/i.test(t)) return false;
+    try {
+      if (sessionStorage.getItem('bvReintentoGpu')) return false;
+      sessionStorage.setItem('bvReintentoGpu', '1');
+    } catch (e) { return false; }
+    $('status').textContent = 'El compilador de la GPU falló, recargando...';
+    setTimeout(() => location.reload(), 800);
+    return true;
+  };
+  setTimeout(() => { try { sessionStorage.removeItem('bvReintentoGpu'); } catch (e) {} }, 120000);
+  window.addEventListener('error', (e) => esBloqueoMouse(e.message || e.error) ? e.preventDefault() : mostrarFallo('El juego se cayó', String(e.message || e.error) +
+    (e.error && e.error.stack ? '\n' + String(e.error.stack).split('\n').slice(0, 14).join('\n') : '')));
+  window.addEventListener('unhandledrejection', (e) => {
+    if (esBloqueoMouse(e.reason)) { e.preventDefault(); anotar('Bloqueo del mouse rechazado: hacé click de nuevo'); return; }
+    mostrarFallo('El juego se cayó', String(e.reason));
+  });
+  setInterval(() => {  // perro guardian: el motor deja de dibujar con la pestaña visible
+    if (ultimoFrame && !document.hidden && performance.now() - ultimoFrame > 15000)
+      mostrarFallo('El motor dejó de dibujar', 'Último frame hace ' + ((performance.now() - ultimoFrame) / 1000).toFixed(0) + ' s');
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ultimoFrame) ultimoFrame = performance.now(); });
+
+  let volumenPuesto = false;
+  window.bvStats = (fps, avgMs, maxMs, dayPhase, hud, perf) => {
+    ultimoFrame = performance.now();
+    if (!volumenPuesto && window.bvAplicarVolumen) { volumenPuesto = true; window.bvAplicarVolumen(); }
+    // El radar va a la derecha del panel (si no, el panel lo tapa). Se manda cuando cambia.
+    const panel = document.querySelector('.panel'), cv = $('canvas');
+    const visible = panel && getComputedStyle(panel).display !== 'none';
+    const inset = visible && cv.clientWidth > 0 ? panel.getBoundingClientRect().right / cv.clientWidth : 0;
+    if (Math.abs(inset - (window.bvInset ?? -1)) > 0.002) {
+      window.bvInset = inset;
+      try { Module.ccall('bv_set_hud_inset', null, ['number'], [inset]); } catch (e) {}
+    }
+    if (hud) $('zone').textContent = hud;
+    if (perf) $('perf').textContent = perf;
+    $('fps').textContent = fps.toFixed(0);
+    $('avg').textContent = avgMs.toFixed(2) + ' ms';
+    $('max').textContent = maxMs.toFixed(2) + ' ms';
+    $('hour').textContent = phaseToHour(dayPhase);
+    if (!userDragging) $('slider').value = Math.round(dayPhase * 1000);
+  };
+  // Pantalla de carga: la descarga llena hasta el 80%; despues, las etapas del motor.
+  const carga = { pct: 0, listo: false };
+  const tips = ['Con F te subís a cualquier auto.', 'Los contenedores se corren y se abollan si los chocás.',
+                'En el Taller El Pistón te dejan el auto como nuevo.', 'R prende y apaga la lluvia.',
+                'Los carteles y los bolardos se rompen; las columnas de semáforo casi no.'];
+  let tipIdx = Math.floor(Math.random() * tips.length);
+  const nextTip = () => { const t = document.getElementById('loadTip'); if (t) t.textContent = tips[tipIdx++ % tips.length]; };
+  nextTip();
+  const tipTimer = setInterval(nextTip, 4500);
+  // La portada aparece cuando termino de bajar (si no esta, queda la pantalla de siempre).
+  { const img = new Image(); img.onload = () => { const a = document.getElementById('loadArt'), l = document.getElementById('loading');
+      if (a && l) { a.style.backgroundImage = 'url(loading.jpg)'; l.classList.add('with-art'); } }; img.src = 'loading.jpg'; }
+  window.bvLoadProgress = (pct, text) => {
+    carga.pct = Math.max(carga.pct, pct);
+    const f = document.getElementById('loadFill'); if (f) f.style.width = carga.pct.toFixed(1) + '%';
+    if (text) { const t = document.getElementById('loadText'); if (t) t.textContent = text; }
+  };
+  window.bvReady = () => {
+    if (carga.listo) return;
+    carga.listo = true;
+    setTimeout(() => precalentarVariantes(), 1500);
+    window.bvLoadProgress(100, 'Listo');
+    clearInterval(tipTimer);
+    setTimeout(() => document.getElementById('loading').classList.add('gone'), 250);
+    setTimeout(() => document.getElementById('loading').remove(), 1400);
+  };
+  window.bvStatus = (text) => {
+    $('status').textContent = text;
+    if (text.startsWith('Conectando')) window.bvLoadProgress(82, 'Conectando con la placa de video...');
+    else if (text.startsWith('Armando')) window.bvLoadProgress(88, 'Armando la ciudad...');
+    else if (text.startsWith('Listo')) window.bvLoadProgress(96, 'Preparando la primera imagen...');
+    else window.bvLoadProgress(carga.pct, text);  // errores: se quedan en la pantalla de carga
+  };
+  document.querySelectorAll('.grass').forEach((el) => el.addEventListener(el.type === 'range' ? 'input' : 'change', (e) => {
+    const t = e.target;
+    const v = t.type === 'checkbox' ? (t.checked ? 1 : 0) : Number(t.value) * (t.dataset.k === '12' ? 1000 : 1);
+    Module.ccall('bv_grass', null, ['number', 'number'], [Number(t.dataset.k), v]);
+  }));
+  // Transportador: los lugares los pone el juego (world.json "places" y las estaciones del tren).
+  const fillPlaces = () => {
+    const sel = $('goto');
+    if (sel.options.length > 1 || !Module.ccall) return;
+    let list = '';
+    try { list = Module.ccall('bv_places', 'string', [], []); } catch (err) { return; }
+    list.split('\n').filter((n) => n).forEach((name, i) => sel.add(new Option(name.replace('Estacion', 'Estación'), String(i))));
+  };
+  $('goto').addEventListener('pointerdown', fillPlaces);
+  $('goto').addEventListener('focus', fillPlaces);
+  $('goto').addEventListener('change', (e) => {
+    if (e.target.value === '') return;
+    Module.ccall('bv_go', null, ['number'], [Number(e.target.value)]);
+    e.target.value = '';
+    e.target.blur();
+  });
+  // El registro: lo que paso en el juego (policias, tiros, autos), las ultimas lineas, en un .txt.
+  $('logBtn').addEventListener('click', () => {
+    let text = '';
+    try { text = Module.ccall('bv_log_text', 'string', [], []); } catch (e) { text = 'No se pudo leer el registro: ' + e; }
+    const head = 'Registro de la demo · ' + new Date().toString() + '\n' + navigator.userAgent + '\n' + ($('perf').textContent || '') + '\n\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([head + text], { type: 'text/plain' }));
+    a.download = 'registro-demo-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  // Comparar ajustes: el juego mide cada interruptor del render en dos lugares y deja el informe en
+  // window.bvCompareResult; aca se muestra como tabla y se copia como texto para pegar.
+  $('comparar').addEventListener('click', (e) => {
+    e.target.blur();
+    Module.ccall('bv_compare', null, [], []);
+    $('benchout').style.display = 'block';
+    $('benchout').textContent = 'Comparando ajustes... no toques nada (unos 4 minutos). La imagen va a cambiar sola.';
+    const wait = setInterval(() => {
+      const r = window.bvCompareResult;
+      if (!r) return;
+      clearInterval(wait);
+      window.bvCompareResult = null;
+      let text = `Comparar ajustes · versión ${BV_VERSION} · ${navigator.userAgent}\n` +
+                 `materiales en capas: ${r.capas ? 'sí' : 'no'} · hilos: ${!!self.crossOriginIsolated}\n`;
+      let h = `<button id="cmpcopy" style="margin:0 0 6px;width:100%;font-size:12px;padding:4px;background:#2a4a7a;color:#fff;border:1px solid #3d66a8;border-radius:4px;cursor:pointer">Copiar informe</button>`;
+      for (const l of r.lugares) {
+        text += `\n== ${l.lugar}\n`;
+        h += `<b style="color:#e8ecf4">${l.lugar}</b><br>`;
+        const base = l.ajustes[0].frame_ms;
+        for (const a of l.ajustes) {
+          const partes = Object.entries(a.partes).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ');
+          const d = ((a.frame_ms / base - 1) * 100).toFixed(0);
+          text += `${a.ajuste}: ${a.fps.toFixed(1)} c/s · ${a.frame_ms.toFixed(2)} ms (${d >= 0 ? '+' : ''}${d}%) · p95 ${a.p95_ms.toFixed(1)} · p99 ${a.p99_ms.toFixed(1)} · peor ${a.peor_ms.toFixed(1)} · tirones ${a.tirones}${a.cola_gi ? ' · cola luz ' + a.cola_gi : ''} · CPU ${a.cpu_ms.toFixed(1)} · GPU (suma) ${a.gpu_ms.toFixed(2)} · ${partes}\n`;
+          h += `<span style="color:${a.frame_ms > 16.9 || a.tirones > 0 ? '#f08a6a' : '#8fc89a'}">${a.ajuste}: ${a.fps.toFixed(0)} c/s (${d >= 0 ? '+' : ''}${d}%) · ${a.tirones} tirones</span><br>`;
+        }
+      }
+      $('benchout').innerHTML = h;
+      $('cmpcopy').addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        try { await navigator.clipboard.writeText(text); ev.target.textContent = 'Copiado: pegalo en el chat'; }
+        catch (_) { ev.target.textContent = 'No se pudo copiar: seleccioná el texto de la consola'; console.log(text); }
+      });
+    }, 500);
+  });
+  const startBench = (e, scale) => {
+    if (scale) Module.ccall('bv_bench_scale', null, ['number', 'number'], [150, 30]);
+    else Module.ccall('bv_bench', null, [], []);
+    e.target.blur();
+    $('benchout').style.display = 'block';
+    $('benchout').textContent = 'Midiendo... (no muevas nada, cerca de un minuto)';
+    const wait = setInterval(() => {
+      const r = window.bvBenchResult;
+      if (!r) return;
+      clearInterval(wait);
+      window.bvBenchResult = null;
+      const names = {sombras: 'Sombras', profundidad: 'Profundidad + SSAO', escena: 'Escena', agua: 'Agua', reflejos: 'Reflejos',
+                     post: 'Post (composición)', pasto_generar: 'Pasto (generar)', pasto_dibujar: 'Pasto (dibujar)',
+                     sombras_focos: 'Sombras de focos', sonda: 'Sonda de reflejos', ssao: 'GTAO y luz rebotada',
+                     nubes: 'Nubes', luz_volumetrica: 'Luz volumétrica', luz_global: 'Luz global (sondas)',
+                     sombras_virtuales: 'Sombras virtuales (total)', vsm_paginas: '  · páginas (pedido y recorte)',
+                     vsm_quietas: '  · capa quieta', vsm_compuestas: '  · capa compuesta', sondas_pantalla: 'Sondas en pantalla',
+                     niebla_volumetrica: 'Niebla volumétrica (celdas)', taa: 'TAA / TSR', exposicion: 'Exposición (histograma)',
+                     bloom: 'Bloom', muchas_luces: 'Muchas luces (compute)', niebla_inyeccion: '  · niebla: inyección',
+                     niebla_integracion: '  · niebla: integración', niebla_aplicacion: '  · niebla: aplicación',
+                     sp_ubicacion: '  · sondas: ubicación (HiZ)', sp_pantalla: '  · sondas: rayos en pantalla',
+                     sp_mundo: '  · sondas: rayos en el mundo', sp_filtro: '  · sondas: armónicos y filtro',
+                     sp_interpolacion: '  · sondas: interpolación', ml_muestreo: '  · luces: muestreo', ml_sombra: '  · luces: sombra',
+                     ml_filtro: '  · luces: historia y filtro', luces_lejanas: 'Luces lejanas (puntos y resplandor)',
+                     gpu_cuadro: 'GPU, cuadro entero'};
+      const budget = {sombras: 2, profundidad: 2.5, escena: 5, agua: 0.5, reflejos: 1, post: 0.35, pasto_generar: 0.5, pasto_dibujar: 1.5,
+                      sombras_focos: 1.5, sonda: 0.7, ssao: 0.8, nubes: 0.6, luz_volumetrica: 1.0, luz_global: 0.5,
+                      sombras_virtuales: 1.5, vsm_paginas: 0.4, vsm_quietas: 0.6, vsm_compuestas: 0.6, sondas_pantalla: 1.5,
+                      niebla_volumetrica: 1.0, taa: 0.4, exposicion: 0.05, bloom: 0.2, muchas_luces: 1.25, niebla_inyeccion: 0.55,
+                      niebla_integracion: 0.1, niebla_aplicacion: 0.35, sp_ubicacion: 0.15, sp_pantalla: 0.45, sp_mundo: 0.4,
+                      sp_filtro: 0.2, sp_interpolacion: 0.3, ml_muestreo: 0.35, ml_sombra: 0.55, ml_filtro: 0.35, luces_lejanas: 0.25,
+                      gpu_cuadro: 13};
+      // Arriba de todo, el boton de copiar (el panel puede quedar mas alto que la pantalla).
+      let h = `<button id="benchcopy" style="margin:0 0 6px;width:100%;font-size:12px;padding:4px;background:#2a4a7a;color:#fff;border:1px solid #3d66a8;border-radius:4px;cursor:pointer">Copiar resultado</button>`;
+      if (r.autos !== undefined) h += `${r.circulando} autos circulando (${r.lejanos_simples} lejanos simplificados) · ${r.chocados} chocados<br>`;
+      h += `<b style="color:#e8ecf4">${(1000 / r.frame_ms).toFixed(0)} cuadros/s</b> · frame ${r.frame_ms.toFixed(1)} ms · peor ${r.peor_frame_ms.toFixed(1)} ms<br>` +
+           `CPU ${r.cpu_ms.toFixed(1)} ms · GPU ${r.gpu_ms.toFixed(1)} ms<br>`;
+      for (const k in r.secciones) {
+        const v = r.secciones[k], over = v > budget[k];
+        h += `<span style="color:${over ? '#f08a6a' : '#8fc89a'}">${names[k] || k}: ${v.toFixed(2)} / ${budget[k]} ms</span><br>`;
+      }
+      // Por lugar: si el cuadro tarda mucho mas que CPU + GPU medidas, se va en algo que no se mide.
+      for (const l of r.lugares || []) {
+        h += `<span style="color:${l.frame_ms > 20 ? '#f08a6a' : '#8fc89a'}">${l.lugar}: ${(1000 / l.frame_ms).toFixed(0)} c/s · CPU ${l.cpu_ms.toFixed(1)} · GPU ${(l.gpu_cuadro_ms || l.gpu_ms).toFixed(1)} ms · ${l.tirones} tirones</span><br>`;
+      }
+      $('benchout').innerHTML = h;
+      const text = JSON.stringify(Object.assign({version: BV_VERSION, hilos: !!self.crossOriginIsolated && motorCargado.startsWith('mt/'), motivo_sin_hilos: motivoSinHilos}, r));
+      $('benchcopy').addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+        if (!ok) {  // dentro de un iframe el portapapeles puede estar bloqueado: el metodo viejo
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ok = document.execCommand('copy'); } catch (_) {}
+          ta.remove();
+        }
+        if (!ok) {  // ultimo recurso: el texto a la vista y ya seleccionado
+          $('benchout').insertAdjacentHTML('beforeend', `<textarea readonly style="width:100%;height:90px;font-size:10px;margin-top:4px">${text}</textarea>`);
+          const t = $('benchout').querySelector('textarea');
+          t.focus();
+          t.select();
+        }
+        $('benchcopy').textContent = ok ? 'Copiado: pegalo en el chat' : 'Seleccionado abajo: Cmd+C';
+      });
+    }, 500);
+  };
+  $('bench').addEventListener('click', (e) => startBench(e, false));
+  $('benchscale').addEventListener('click', (e) => startBench(e, true));
+  $('niebla').addEventListener('input', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [8, Number(e.target.value)]));
+  $('rayos').addEventListener('input', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [2, Number(e.target.value)]));
+  $('contacto').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [0, e.target.checked ? 1 : 0]));
+  $('dinres').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [9, e.target.checked ? 1 : 0]));
+  $('desenfoque').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [11, e.target.checked ? 0.5 : 0]));
+  $('tonos').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [12, Number(e.target.value)]));
+  $('luzglobal').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [13, Number(e.target.value)]));
+  $('reflejos').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [17, Number(e.target.value)]));
+  $('sondaspantalla').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [19, e.target.checked ? 1 : 0]));
+  $('gicampo').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [18, e.target.checked ? 1 : 0]));
+  $('froxels').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [26, Number(e.target.value)]));
+  $('escalado').addEventListener('change', (e) => {
+    const v = Number(e.target.value);
+    Module.ccall('bv_set_post', null, ['number', 'number'], [14, v > 0 ? 1 : 0]);
+    Module.ccall('bv_set_post', null, ['number', 'number'], [15, v]);
+    if (v === 0 && $('dinres')) $('dinres').checked = true;
+  });
+  $('sombrasvirt').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [16, e.target.checked ? 1 : 0]));
+  // Ciudad por clusters (bv_set_post 20): baja lo cocinado y prepara sus pipelines sin trabar el juego; mientras
+  // tanto la ciudad sigue por mallas. El estado sale de bv_city_clusters_state (game/src/main.cpp).
+  let ciudadReloj = 0;
+  const ciudadEstado = () => {
+    const st = Module.ccall('bv_city_clusters_state', 'number', [], []);
+    const textos = {'-1': 'no disponible (no hay ciudad cocinada para este mapa)', 0: '', 1: 'bajando...', 2: 'preparando...', 3: 'prendida'};
+    $('ciudadclustersestado').textContent = textos[st] || '';
+    if (st === -1) $('ciudadclusters').checked = false;
+    if (st === 1 || st === 2) { ciudadReloj = setTimeout(ciudadEstado, 400); } else ciudadReloj = 0;
+  };
+  $('ciudadclusters').addEventListener('change', (e) => {
+    Module.ccall('bv_set_post', null, ['number', 'number'], [20, e.target.checked ? 1 : 0]);
+    if (ciudadReloj) clearTimeout(ciudadReloj);
+    ciudadReloj = setTimeout(ciudadEstado, 100);
+  });
+  $('capas').checked = /[?&]capas=1/.test(location.search);
+  $('capas').addEventListener('change', (e) => {
+    const u = new URL(location.href);
+    if (e.target.checked) u.searchParams.set('capas', '1'); else u.searchParams.delete('capas');
+    location.href = u.toString();
+  });
+  $('ritmo').addEventListener('change', (e) => Module.ccall('bv_set_post', null, ['number', 'number'], [10, Number(e.target.value)]));
+  // Los textos de los scripts (ayuda, subtitulos, avisos, carteles, fundido) los dibuja el motor
+  // (bv::Hud), igual que en PC.
+  // Consola: lo que se escribe aca no llega al juego (no mueve al personaje).
+  const salida = (t) => { const o = $('out'); o.textContent += t + '\n'; o.scrollTop = o.scrollHeight; };
+  const abrirConsola = (abrir) => {
+    $('console').style.display = abrir ? 'block' : 'none';
+    $('consoleBtn').style.display = abrir ? 'none' : 'block';
+    if (abrir) { if (document.pointerLockElement) document.exitPointerLock(); $('code').focus(); }
+  };
+  $('consoleBtn').onclick = () => abrirConsola(true);
+  $('closeConsole').onclick = () => abrirConsola(false);
+  const correr = () => { salida('> corriendo'); Module.ccall('bv_run_script', null, ['string'], [$('code').value]); };
+  $('run').onclick = correr;
+  $('natives').onclick = () => {
+    const lista = Module.ccall('bv_script_natives', 'string', [], []).trim().split('\n').sort();
+    salida(lista.length + ' comandos: ' + lista.join(', '));
+  };
+  for (const ev of ['keydown', 'keyup', 'keypress'])
+    $('console').addEventListener(ev, (e) => {
+      e.stopPropagation();
+      if (ev === 'keydown' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); correr(); }
+    });
+
+  // Captura de frame desde el motor (herramienta de desarrollo: Module.ccall('bv_capture')).
+  window.bvCapture = (ptr, w, h, bytesPerRow, bgra) => {
+    const out = document.createElement('canvas'); out.width = w; out.height = h;
+    const ctx = out.getContext('2d'); const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      const row = HEAPU8.subarray(ptr + y * bytesPerRow, ptr + y * bytesPerRow + w * 4);
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4, j = x * 4;
+        img.data[i] = row[j + (bgra ? 2 : 0)]; img.data[i + 1] = row[j + 1];
+        img.data[i + 2] = row[j + (bgra ? 0 : 2)]; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    window.bvLastCapture = out.toDataURL('image/png');
+  };
+  document.addEventListener('pointerlockchange', () => {
+    $('hint').style.display = document.pointerLockElement ? 'none' : 'block';
+  });
+
+  $('slider').addEventListener('input', (e) => {
+    userDragging = true;
+    $('auto').checked = false;
+    const phase = e.target.value / 1000;
+    $('hour').textContent = phaseToHour(phase);
+    Module.ccall('bv_set_day_phase', null, ['number'], [phase]);
+  });
+  $('slider').addEventListener('change', () => { userDragging = false; });
+  $('xray').addEventListener('change', (e) => {
+    Module.ccall('bv_set_post', null, ['number', 'number'], [6, Number(e.target.value)]);
+    e.target.blur();  // que las teclas vuelvan al juego
+  });
+  // Volumen y silencio: se guardan en el navegador (si deja) para la proxima vez.
+  const guardado = (k, def) => { try { const v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  $('volumen').value = guardado('bv_volumen', '80');
+  $('mute').checked = guardado('bv_silencio', '0') === '1';
+  $('volnum').textContent = $('volumen').value;
+  window.bvAplicarVolumen = () => {
+    if (!Module.ccall) return;
+    try { Module.ccall('bv_set_volume', null, ['number'], [$('mute').checked ? 0 : Number($('volumen').value) / 100]); } catch (e) {}
+  };
+  $('volumen').addEventListener('input', (e) => {
+    $('volnum').textContent = e.target.value;
+    guardar('bv_volumen', e.target.value);
+    window.bvAplicarVolumen();
+  });
+  $('mute').addEventListener('change', (e) => {
+    guardar('bv_silencio', e.target.checked ? '1' : '0');
+    window.bvAplicarVolumen();
+    e.target.blur();
+  });
+  $('auto').addEventListener('change', (e) => {
+    Module.ccall('bv_set_auto_time', null, ['number'], [e.target.checked ? 1 : 0]);
+  });
+
+  // Hilos (docs/DEPLOY.md): sin COOP/COEP el navegador no da SharedArrayBuffer. En hostings sin
+  // encabezados (GitHub Pages) coi-sw.js los agrega: la primera vez se registra y se recarga una
+  // sola vez (sessionStorage evita un bucle si el navegador no lo deja).
+  // La publicacion lleva las dos versiones: la de un hilo (index.js) y, en mt/, la de hilos. Si el
+  // navegador quedo aislado se usa la de hilos (fisica, oclusion, poses y streaming en todos los
+  // nucleos); si no, la de un hilo. Asi anda en cualquier navegador. ?hilos=0 fuerza la de un hilo.
+  const estaEsLaDeHilos = false;
+  // Version de la publicacion (tools/deploy_pages.py la escribe aca). Se ve en el panel y va en el
+  // resultado de la prueba de rendimiento. El motor se pide con ?v=version: el navegador no puede
+  // quedarse con uno viejo en el cache si la pagina es nueva.
+  const BV_VERSION = '174 (11/12 01:19)';
+  $('version').textContent = BV_VERSION.startsWith('__') ? 'versión local' : 'versión ' + BV_VERSION;
+  let motorCargado = '';
+  let motivoSinHilos = '';
+  let esperandoAislamiento = false;
+  let errorDelServiceWorker = '';
+  // Hasta 3 recargas por pestaña para quedar aislada: la primera registra el service worker y las otras
+  // cubren cuando no llega a controlar la pagina (una recarga forzada con Cmd+Shift+R lo saltea, o se
+  // activo despues de la recarga). Si el registro falla (datos del sitio bloqueados, modo privado), el
+  // motivo queda en la linea de la version.
+  const intentos = parseInt(sessionStorage.getItem('bv-coi-intentos') || '0', 10);
+  if (!self.crossOriginIsolated && 'serviceWorker' in navigator && self.isSecureContext && intentos < 3 &&
+      !/[?&]hilos=0/.test(location.search)) {
+    esperandoAislamiento = true;
+    sessionStorage.setItem('bv-coi-intentos', String(intentos + 1));
+    navigator.serviceWorker.register('coi-sw.js')
+      .then((reg) => reg.update().catch(() => {}).then(() => navigator.serviceWorker.ready))
+      .then(() => location.reload())
+      .catch((e) => { errorDelServiceWorker = String(e && e.message || e); esperandoAislamiento = false; cargarMotor(); });
+  } else if (self.crossOriginIsolated) {
+    sessionStorage.removeItem('bv-coi-intentos');
+  }
+  function cargarScript(src) {
+    motorCargado = src;
+    const s = document.createElement('script');
+    s.src = BV_VERSION.startsWith('__') ? src : src + '?v=' + encodeURIComponent(BV_VERSION);
+    s.async = true;
+    s.onerror = () => mostrarFallo('No se pudo bajar el motor', src);
+    document.body.appendChild(s);
+  }
+  function cargarMotor() {
+    if (PROBAR) { probarPipelines(); return; }
+    if (estaEsLaDeHilos) {
+      if (!self.crossOriginIsolated) {
+        mostrarFallo('Esta versión usa hilos y el servidor no los habilita',
+                     'Faltan los encabezados Cross-Origin-Opener-Policy: same-origin y ' +
+                     'Cross-Origin-Embedder-Policy: require-corp (ver docs/DEPLOY.md), o publicar la versión sin hilos.');
+        return;
+      }
+      cargarScript('index.js');
+      return;
+    }
+    const hilos = self.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined' &&
+                  (navigator.hardwareConcurrency || 1) > 1 && !/[?&]hilos=0/.test(location.search);
+    // Por que no hay hilos (va en la linea de la version y en el JSON de la prueba): asi se ve sin consola.
+    motivoSinHilos = hilos ? '' : /[?&]hilos=0/.test(location.search) ? 'pedido con ?hilos=0'
+        : !self.isSecureContext ? 'la pagina no es segura (https)'
+        : !('serviceWorker' in navigator) ? 'el navegador no tiene service workers'
+        : errorDelServiceWorker ? 'no se pudo registrar el service worker (' + errorDelServiceWorker + ')'
+        : !navigator.serviceWorker.controller ? 'el service worker no controla la pagina (' + intentos + ' recargas)'
+        : !self.crossOriginIsolated ? 'la pagina no quedo aislada (COOP/COEP)'
+        : typeof SharedArrayBuffer === 'undefined' ? 'sin SharedArrayBuffer' : 'un solo nucleo';
+    const marcar = (src) => {
+      $('version').textContent += src.startsWith('mt/') ? ' · con hilos (' + navigator.hardwareConcurrency + ' núcleos)'
+                                                        : ' · un hilo: ' + (motivoSinHilos || 'falta la versión con hilos');
+      cargarScript(src);
+    };
+    // ?motor=carpeta: otra version del motor publicada en esa carpeta (de un hilo), con los mismos
+    // datos. Sirve para ver si un problema viene del codigo o de los datos.
+    const otro = (location.search.match(/[?&]motor=([a-z0-9]+)/) || [])[1];
+    if (otro) { motivoSinHilos = 'motor de ' + otro; marcar(otro + '/index.js'); return; }
+    if (!hilos) { marcar('index.js'); return; }
+    fetch('mt/index.js', {method: 'HEAD'}).then((r) => marcar(r.ok ? 'mt/index.js' : 'index.js'))
+      .catch(() => marcar('index.js'));
+  }
+
+  var Module = {
+    canvas: $('canvas'),
+    // El .wasm con la misma version que la pagina (ver BV_VERSION).
+    locateFile: (path, dir) => dir + path + (BV_VERSION.startsWith('__') || !path.endsWith('.wasm') ? '' : '?v=' + encodeURIComponent(BV_VERSION)),
+    print: (t) => { anotar(t); console.log(t); if (/ (script|ayuda|subtitulo) /.test(t) && typeof salida === 'function') salida(t.replace(/^\[[^\]]*\]\s*/, '')); },
+    printErr: (t) => {
+      anotar(t); console.warn(t);
+      if (/ script /.test(t) && typeof salida === 'function') salida(t.replace(/^\[[^\]]*\]\s*/, ''));
+      if (/Se perdio el dispositivo/.test(t) && !reintentarGpu(t))
+        mostrarFallo('Se perdió la GPU', t + '\nUltimos pipelines armados:\n' + window.bvPipelines.join('\n') +
+          '\nPipelines con error:\n' + (window.bvPipesConError.join('\n') || '(ninguno informado)') +
+          '\nPipelines sin respuesta todavia (el primero es el que estaba compilando):\n' +
+          [...window.bvPipesSinRespuesta.values()].slice(0, 5).join('\n'));
+    },
+    onAbort: (what) => mostrarFallo('El motor abortó', String(what)),
+    // Antes de arrancar: bajar los archivos del juego (texturas) y dejarlos en el sistema de
+    // archivos virtual, en la misma ruta que en PC. Asi el motor los abre con fopen igual.
+    preRun: [() => {
+      if (sinAo) ENV.BV_NO_SSAO = '1';  // sin SSAO ni luz rebotada
+      if (/[?&]capas=1/.test(location.search)) ENV.BV_CAPAS = '1';  // materiales en capas (laca en los autos)
+      if (/[?&]editordemo=1/.test(location.search)) ENV.BV_EDITOR_DEMO = '1';  // nivel de muestra del editor (F10)
+      const mapa = (location.search.match(/[?&]mapa=([a-z0-9_]+)/) || [])[1];
+      if (mapa) ENV.BV_MAP = 'maps/' + mapa + '.json';  // otro mapa publicado en assets/maps
+      // Profundidad invertida (render/DepthConvention.h, por defecto): ?reversez=0 vuelve a la de antes para comparar.
+      if (/[?&]reversez=0/.test(location.search)) ENV.BV_REVERSE_Z = '0';
+      // Streaming de texturas por mips (assets/packs/textures_<n>.bvpack, render/TextureStreaming.h): ?texstream=0 vuelve
+      // a bajar todas las texturas al arrancar como antes.
+      const sinTexStream = /[?&]texstream=0/.test(location.search);
+      if (sinTexStream) ENV.BV_TEXSTREAM = '0';
+      Module.addRunDependency('assets');
+      // Si la placa tiene texturas comprimidas BC (PC y Mac), se baja la version .bctN.png de cada
+      // textura (BC7 cocinado en el build, N = version del formato); si no esta (o es de otra
+      // version), la .png. El motor usa la que encuentre.
+      // Progreso de la descarga: archivos, bytes de un total (assets/sizes.json, lo escribe
+      // tools/deploy_pages.py), velocidad y tiempo que queda, como en las tiendas de juegos.
+      let bajados = 0, total = 0, bytes = 0, totalBytes = 0;
+      const inicio = performance.now();
+      let velocidad = 0, ultimoT = inicio, ultimoB = 0, ultimoTexto = 0;
+      const tam = (b) => b >= 1e9 ? (b / 1e9).toFixed(1).replace('.', ',') + ' GB' : Math.round(b / 1e6) + ' MB';
+      const queda = (s) => s >= 90 ? 'quedan unos ' + Math.round(s / 60) + ' min' : s >= 10 ? 'quedan unos ' + Math.round(s / 5) * 5 + ' s' : 'ya casi';
+      const progreso = (forzar) => {
+        const ahora = performance.now();
+        // Velocidad suavizada (medio segundo de ventana) para que el tiempo que queda no salte.
+        if (ahora - ultimoT > 500) {
+          const v = (bytes - ultimoB) / ((ahora - ultimoT) / 1000);
+          velocidad = velocidad ? velocidad * 0.7 + v * 0.3 : v;
+          ultimoT = ahora; ultimoB = bytes;
+        }
+        if (!forzar && ahora - ultimoTexto < 200) return;
+        ultimoTexto = ahora;
+        const partes = [];
+        if (totalBytes) partes.push(tam(bytes).replace(/ (MB|GB)$/, totalBytes >= 1e9 === bytes >= 1e9 ? '' : ' $1') + ' de ' + tam(totalBytes));
+        else partes.push(tam(bytes));
+        if (velocidad > 0 && ahora - inicio > 1000) {
+          partes.push((velocidad / 1e6).toFixed(velocidad < 1e7 ? 1 : 0).replace('.', ',') + ' MB/s');
+          if (totalBytes > bytes) partes.push(queda((totalBytes - bytes) / velocidad));
+        }
+        $('status').textContent = 'Bajando archivos del juego: ' + bajados + ' de ' + total + ' (' + tam(bytes) + ')';
+        const frac = totalBytes ? Math.min(1, bytes / totalBytes) : (total ? bajados / total : 0);
+        if (window.bvLoadProgress && total) window.bvLoadProgress(80 * frac, partes.join(' · '));
+      };
+      // Lee la respuesta de a pedazos para que la barra avance dentro de los archivos grandes.
+      const leer = (r) => {
+        if (!r.body || !r.body.getReader) return r.arrayBuffer().then((buf) => { bytes += buf.byteLength; progreso(); return buf; });
+        const reader = r.body.getReader(), trozos = [];
+        let n = 0;
+        const paso = () => reader.read().then(({ done, value }) => {
+          if (done) {
+            const out = new Uint8Array(n);
+            let o = 0;
+            for (const t of trozos) { out.set(t, o); o += t.length; }
+            return out.buffer;
+          }
+          trozos.push(value); n += value.length; bytes += value.length; progreso();
+          return paso();
+        });
+        return paso();
+      };
+      const writeFile = (f, buf) => {
+        bajados++;
+        progreso(true);
+        const dir = ('/assets/' + f).split('/').slice(0, -1);
+        for (let i = 2; i <= dir.length; ++i) {
+          const d = dir.slice(0, i).join('/');
+          try { Module.FS.mkdir(d); } catch (e) {}
+        }
+        Module.FS.writeFile('/assets/' + f, new Uint8Array(buf));
+      };
+      const bcSupport = navigator.gpu ? navigator.gpu.requestAdapter({ powerPreference: 'high-performance' })
+        .then((a) => !!a && a.features.has('texture-compression-bc')).catch(() => false) : Promise.resolve(false);
+      // Cada archivo se pide con su huella (assets/hashes.json, la escribe tools/deploy_pages.py): el
+      // que no cambio sale del cache, el que cambio se baja seguro. Sin huellas (build local), tal cual.
+      const sinCache = BV_VERSION.startsWith('__') ? '' : '?v=' + encodeURIComponent(BV_VERSION);
+      let huellas = {};
+      const url = (f) => 'assets/' + f + (huellas[f] ? '?h=' + huellas[f] : '');
+      // Un mapa que no va en la carga de siempre (la isla) trae su lista: maps/<mapa>.files.txt, un archivo por renglon.
+      const delMapa = mapa ? fetch('assets/maps/' + mapa + '.files.txt' + sinCache)
+        .then((r) => r.ok ? r.text() : '').then((t) => t.split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#')))
+        .catch(() => []) : Promise.resolve([]);
+      Promise.all([fetch('assets/manifest.json' + sinCache).then((r) => r.ok ? r.json() : []), bcSupport,
+                   fetch('assets/hashes.json' + sinCache).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+                   fetch('assets/sizes.json' + sinCache).then((r) => r.ok ? r.json() : {}).catch(() => ({})), delMapa,
+                   fetch('assets/texstream.json' + sinCache).then((r) => r.ok ? r.json() : null).catch(() => null)])
+        .then(([files, bc, h, sizes, extra, ts]) => {
+          files = files.concat(extra.filter((f) => !files.includes(f)));
+          // Las huellas tambien las usa el motor: los paquetes (fetch por rangos) y lo que pide bajo demanda.
+          huellas = h; Module.bvHuellas = h;
+          // Con BC y el paquete de texturas publicado, las texturas de alta y muy alta no se bajan al arrancar:
+          // el motor pide por rangos solo los mips que se ven (sin BC usan el .png de siempre).
+          const conPaquetes = ts && ts.format === 'bv-texstream-1' && (ts.packs || []).length > 0 && ts.packs.every((p) => h[p] !== undefined);
+          const streamed = new Set(bc && !sinTexStream && conPaquetes ? ts.textures : []);
+          if (streamed.size) files = files.filter((f) => !streamed.has(f));
+          Module.bvTexStreamPage = streamed.size;  // cuantas no se bajaron (diagnostico)
+          total = files.length;
+          // El total es lo que se va a bajar de verdad: la textura BC7 si la placa la usa y existe.
+          for (const f of files) {
+            const bct = f.slice(0, -4) + '.bct1.png';
+            totalBytes += (bc && f.endsWith('.png') && sizes[bct]) || sizes[f] || 0;
+          }
+          progreso(true); return Promise.all(files.map((f) => {
+          // Un archivo que no esta (por ejemplo el PNG de una textura que en la web va solo en BC7) no
+          // se escribe: si no, la pagina de error del servidor quedaria como si fuera el archivo.
+          const plain = () => fetch(url(f)).then((r) => r.ok ? leer(r).then((buf) => writeFile(f, buf)) : null);
+          if (!bc || !f.endsWith('.png')) return plain();
+          const bct = f.slice(0, -4) + '.bct1.png';
+          return fetch(url(bct)).then((r) => {
+            if (!r.ok) return plain();
+            return leer(r).then((buf) => writeFile(bct, buf));
+          }).catch(plain);
+        })); })
+        .catch((e) => console.warn('No se pudieron bajar los archivos del juego', e))
+        .finally(() => Module.removeRunDependency('assets'));
+    }],
+  };
+
+  if (!navigator.gpu) {
+    $('unsupported').style.display = 'flex';
+    $('status').textContent = 'Sin WebGPU en este navegador';
+    if (window.bvLoadProgress) window.bvLoadProgress(0, 'Este navegador no tiene WebGPU. Probá con Chrome, Edge o Safari actualizados.');
+  }
+  if (!esperandoAislamiento) cargarMotor();
+</script>
+<!-- Emscripten pide este marcador; adentro de un template no corre: el motor lo carga cargarMotor(). -->
+<template><script async type="text/javascript" src="index.js"></script></template>
+</body>
+</html>

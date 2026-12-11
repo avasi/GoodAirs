@@ -1,0 +1,28 @@
+{
+  "format": "bv-matchdb-1",
+  "comment": "Locomocion del protagonista: 100STYLE Neutral entero, los arranques y frenadas de StartStop y el estilo Rushed (caminar a 1,5 m/s y trotar a 1,85). 25,5 minutos, que con los espejos son 51.",
+  "skeleton": "hero.vskel",
+  "rate": 30,
+  "mirror": true,
+  "weights": {"feet": 0.75, "feetVelocity": 1.0, "hipVelocity": 1.0, "trajectory": 1.0, "direction": 1.5},
+  "clips": [
+    {"file": "clips/100style/Neutral_ID.vanim"},
+    {"file": "clips/100style/Neutral_FW.vanim"},
+    {"file": "clips/100style/Neutral_FR.vanim"},
+    {"file": "clips/100style/Neutral_BW.vanim"},
+    {"file": "clips/100style/Neutral_BR.vanim"},
+    {"file": "clips/100style/Neutral_SW.vanim"},
+    {"file": "clips/100style/Neutral_SR.vanim"},
+    {"file": "clips/100style/Neutral_TR1.vanim"},
+    {"file": "clips/100style/StartStop_FW.vanim"},
+    {"file": "clips/100style/StartStop_FR.vanim"},
+    {"file": "clips/100style/StartStop_SW.vanim"},
+    {"file": "clips/100style/Rushed_FW.vanim"},
+    {"file": "clips/100style/Rushed_FR.vanim"},
+    {"file": "clips/100style/Rushed_BW.vanim"},
+    {"file": "clips/100style/Rushed_BR.vanim"},
+    {"file": "clips/100style/Rushed_SW.vanim"},
+    {"file": "clips/100style/Rushed_SR.vanim"},
+    {"file": "clips/100style/Rushed_TR1.vanim"}
+  ]
+}

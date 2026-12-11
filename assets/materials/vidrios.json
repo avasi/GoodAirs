@@ -1,0 +1,17 @@
+{
+  "format": "bv-glass-1",
+  "materials": [
+    {"name": "auto", "ior": 1.52, "thickness": 0.0045, "thin": true, "tint": [0.82, 0.9, 0.87], "roughness": 0.02,
+     "scatter": 0.15, "maxOpacity": 0.6, "tintedShadow": true},
+    {"name": "auto_parabrisas", "ior": 1.52, "thickness": 0.0055, "thin": true, "tint": [0.8, 0.9, 0.88], "roughness": 0.015,
+     "scatter": 0.2, "maxOpacity": 0.45, "tintedShadow": true},
+    {"name": "faro", "ior": 1.586, "thickness": 0.003, "thin": true, "tint": [0.97, 0.97, 0.97], "roughness": 0.04,
+     "scatter": 0.05, "maxOpacity": 0.5, "tintedShadow": false},
+    {"name": "vidriera", "ior": 1.52, "thickness": 0.008, "thin": true, "tint": [0.86, 0.93, 0.9], "roughness": 0.01,
+     "scatter": 0.1, "maxOpacity": 0.5, "tintedShadow": true},
+    {"name": "esmerilado", "ior": 1.52, "thickness": 0.006, "thin": true, "tint": [0.9, 0.93, 0.92], "roughness": 0.45,
+     "scatter": 0.3, "maxOpacity": 0.7, "tintedShadow": true},
+    {"name": "botella", "ior": 1.5, "thickness": 0.05, "thin": false, "tint": [0.35, 0.62, 0.3], "roughness": 0.03,
+     "scatter": 0.05, "maxOpacity": 0.8, "refractionDistance": 0.6, "tintedShadow": true}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "format": "bv-skelmap-1",
+  "hips": {
+    "source": "mixamorig:Hips",
+    "target": "Hips"
+  },
+  "bones": [
+    {
+      "source": "mixamorig:Hips",
+      "target": "Hips",
+      "aim": "Spine"
+    },
+    {
+      "source": "mixamorig:Spine",
+      "target": "Spine",
+      "aim": "Spine1"
+    },
+    {
+      "source": "mixamorig:Spine1",
+      "target": "Spine1",
+      "aim": "Spine2"
+    },
+    {
+      "source": "mixamorig:Spine2",
+      "target": "Spine2",
+      "aim": "Neck"
+    },
+    {
+      "source": "mixamorig:Neck",
+      "target": "Neck",
+      "aim": "Head"
+    },
+    {
+      "source": "mixamorig:Head",
+      "target": "Head"
+    },
+    {
+      "source": "mixamorig:LeftShoulder",
+      "target": "LeftShoulder",
+      "aim": "LeftArm"
+    },
+    {
+      "source": "mixamorig:LeftArm",
+      "target": "LeftArm",
+      "aim": "LeftForeArm"
+    },
+    {
+      "source": "mixamorig:LeftForeArm",
+      "target": "LeftForeArm",
+      "aim": "LeftHand"
+    },
+    {
+      "source": "mixamorig:LeftHand",
+      "target": "LeftHand"
+    },
+    {
+      "source": "mixamorig:RightShoulder",
+      "target": "RightShoulder",
+      "aim": "RightArm"
+    },
+    {
+      "source": "mixamorig:RightArm",
+      "target": "RightArm",
+      "aim": "RightForeArm"
+    },
+    {
+      "source": "mixamorig:RightForeArm",
+      "target": "RightForeArm",
+      "aim": "RightHand"
+    },
+    {
+      "source": "mixamorig:RightHand",
+      "target": "RightHand"
+    },
+    {
+      "source": "mixamorig:LeftUpLeg",
+      "target": "LeftUpLeg",
+      "aim": "LeftLeg"
+    },
+    {
+      "source": "mixamorig:LeftLeg",
+      "target": "LeftLeg",
+      "aim": "LeftFoot"
+    },
+    {
+      "source": "mixamorig:LeftFoot",
+      "target": "LeftFoot",
+      "aim": "LeftToeBase"
+    },
+    {
+      "source": "mixamorig:LeftToeBase",
+      "target": "LeftToeBase"
+    },
+    {
+      "source": "mixamorig:RightUpLeg",
+      "target": "RightUpLeg",
+      "aim": "RightLeg"
+    },
+    {
+      "source": "mixamorig:RightLeg",
+      "target": "RightLeg",
+      "aim": "RightFoot"
+    },
+    {
+      "source": "mixamorig:RightFoot",
+      "target": "RightFoot",
+      "aim": "RightToeBase"
+    },
+    {
+      "source": "mixamorig:RightToeBase",
+      "target": "RightToeBase"
+    }
+  ]
+}

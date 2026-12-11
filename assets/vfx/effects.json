@@ -1,0 +1,1743 @@
+{
+ "format": "bv-vfx-1",
+ "comment": "Efectos del juego. Colores en lineal (0..1), tamanios en metros, tiempos en segundos. Ver docs/FORMATS.md.",
+ "flipbooks": {
+  "flame_large": {
+   "texture": "flipbooks/flame_large.png",
+   "frames": 48,
+   "source": "Unity Labs Paris, Free VFX image sequences (Flame02), via tools/flipbook_cook.py",
+   "license": "CC0"
+  },
+  "flame_tongues": {
+   "texture": "flipbooks/flame_tongues.png",
+   "frames": 48,
+   "source": "Unity Labs Paris, Free VFX image sequences (SmallFlame01)",
+   "license": "CC0"
+  },
+  "flame_small": {
+   "texture": "flipbooks/flame_small.png",
+   "frames": 48,
+   "source": "Unity Labs Paris, Free VFX image sequences (SmallFlame01-mini)",
+   "license": "CC0"
+  }
+ },
+ "effects": {
+  "crash_sparks": {
+   "emitters": [
+    {
+     "name": "sparks",
+     "sprite": "spark",
+     "blend": "additive",
+     "burst": 55,
+     "life": [
+      0.3,
+      0.9
+     ],
+     "speed": [
+      4,
+      12
+     ],
+     "spread": 1.1,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.6,
+     "size": [
+      0.025,
+      0.045
+     ],
+     "sizeEnd": 0.6,
+     "stretch": 0.035,
+     "color": [
+      1.0,
+      0.72,
+      0.32,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.25,
+      0.04,
+      0.0
+     ],
+     "emissive": 7,
+     "collide": true,
+     "bounce": 0.35,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "flash",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 2,
+     "life": [
+      0.08,
+      0.14
+     ],
+     "speed": [
+      0,
+      0.2
+     ],
+     "size": [
+      0.7,
+      1.0
+     ],
+     "sizeEnd": 1.6,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.5,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.5,
+      0.2,
+      0.0
+     ],
+     "emissive": 4,
+     "softness": 0.2,
+     "fadeIn": 0
+    },
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "burst": 6,
+     "life": [
+      1.0,
+      2.2
+     ],
+     "speed": [
+      0.4,
+      1.4
+     ],
+     "spread": 1.4,
+     "gravity": [
+      0,
+      0.4,
+      0
+     ],
+     "drag": 1.5,
+     "size": [
+      0.35,
+      0.7
+     ],
+     "sizeEnd": 2.6,
+     "spin": 0.8,
+     "color": [
+      0.45,
+      0.45,
+      0.45,
+      0.28
+     ],
+     "colorEnd": [
+      0.55,
+      0.55,
+      0.55,
+      0.0
+     ],
+     "wind": 0.5,
+     "turbulence": 0.6,
+     "softness": 0.5
+    }
+   ]
+  },
+  "crash_debris": {
+   "emitters": [
+    {
+     "name": "chunks",
+     "sprite": "debris",
+     "burst": 14,
+     "life": [
+      2.0,
+      3.0
+     ],
+     "speed": [
+      2,
+      6
+     ],
+     "spread": 1.0,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.2,
+     "size": [
+      0.04,
+      0.09
+     ],
+     "spin": 12,
+     "color": [
+      0.16,
+      0.16,
+      0.17,
+      1.0
+     ],
+     "colorEnd": [
+      0.16,
+      0.16,
+      0.17,
+      0.0
+     ],
+     "collide": true,
+     "bounce": 0.25,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "glass",
+     "sprite": "shard",
+     "burst": 22,
+     "life": [
+      1.2,
+      2.4
+     ],
+     "speed": [
+      3,
+      7
+     ],
+     "spread": 0.9,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.3,
+     "size": [
+      0.025,
+      0.06
+     ],
+     "spin": 15,
+     "color": [
+      0.85,
+      0.92,
+      1.0,
+      0.9
+     ],
+     "colorEnd": [
+      0.85,
+      0.92,
+      1.0,
+      0.0
+     ],
+     "emissive": 0.3,
+     "collide": true,
+     "bounce": 0.35,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "tire_smoke": {
+   "emitters": [
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "rate": 38,
+     "life": [
+      1.5,
+      3.0
+     ],
+     "speed": [
+      0.3,
+      1.2
+     ],
+     "spread": 1.0,
+     "spawnRadius": 0.15,
+     "inherit": 0.3,
+     "gravity": [
+      0,
+      0.25,
+      0
+     ],
+     "drag": 1.2,
+     "size": [
+      0.45,
+      0.85
+     ],
+     "sizeEnd": 4.0,
+     "spin": 0.6,
+     "color": [
+      0.86,
+      0.86,
+      0.86,
+      0.32
+     ],
+     "colorEnd": [
+      0.9,
+      0.9,
+      0.9,
+      0.0
+     ],
+     "wind": 0.6,
+     "turbulence": 0.5,
+     "softness": 0.6,
+     "fadeIn": 0.15
+    }
+   ]
+  },
+  "engine_smoke": {
+   "emitters": [
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "rate": 12,
+     "life": [
+      2.0,
+      4.0
+     ],
+     "speed": [
+      0.8,
+      1.6
+     ],
+     "spread": 0.4,
+     "spawnRadius": 0.12,
+     "inherit": 0.5,
+     "gravity": [
+      0,
+      0.8,
+      0
+     ],
+     "drag": 0.6,
+     "size": [
+      0.3,
+      0.5
+     ],
+     "sizeEnd": 5.0,
+     "spin": 0.5,
+     "color": [
+      0.12,
+      0.12,
+      0.12,
+      0.55
+     ],
+     "colorEnd": [
+      0.3,
+      0.3,
+      0.3,
+      0.0
+     ],
+     "wind": 0.8,
+     "turbulence": 0.7,
+     "softness": 0.5
+    }
+   ]
+  },
+  "glass_shatter": {
+   "emitters": [
+    {
+     "name": "shards",
+     "sprite": "shard",
+     "burst": 160,
+     "life": [
+      1.2,
+      2.6
+     ],
+     "speed": [
+      1.2,
+      4.0
+     ],
+     "spread": 1.2,
+     "spawnRadius": 0.35,
+     "inherit": 0.7,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.25,
+     "size": [
+      0.012,
+      0.032
+     ],
+     "sizeEnd": 1.0,
+     "spin": 14,
+     "color": [
+      0.78,
+      0.84,
+      0.86,
+      1.0
+     ],
+     "colorEnd": [
+      0.78,
+      0.84,
+      0.86,
+      0.0
+     ],
+     "emissive": 0.35,
+     "lit": 1.0,
+     "collide": true,
+     "bounce": 0.25,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "glints",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 40,
+     "life": [
+      0.15,
+      0.45
+     ],
+     "speed": [
+      1.0,
+      3.0
+     ],
+     "spread": 1.2,
+     "spawnRadius": 0.35,
+     "inherit": 0.7,
+     "gravity": [
+      0,
+      -6,
+      0
+     ],
+     "size": [
+      0.01,
+      0.025
+     ],
+     "sizeEnd": 0.3,
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "colorEnd": [
+      0.8,
+      0.9,
+      1.0,
+      0.0
+     ],
+     "emissive": 3.5,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "glass_crack": {
+   "emitters": [
+    {
+     "name": "dust",
+     "sprite": "shard",
+     "burst": 18,
+     "life": [
+      0.6,
+      1.4
+     ],
+     "speed": [
+      0.4,
+      1.4
+     ],
+     "spread": 0.9,
+     "spawnRadius": 0.12,
+     "inherit": 0.7,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.4,
+     "size": [
+      0.006,
+      0.014
+     ],
+     "spin": 10,
+     "color": [
+      0.85,
+      0.88,
+      0.9,
+      1.0
+     ],
+     "colorEnd": [
+      0.85,
+      0.88,
+      0.9,
+      0.0
+     ],
+     "lit": 1.0,
+     "collide": true,
+     "bounce": 0.2,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "fire_small": {
+   "emitters": [
+    {
+     "name": "flame",
+     "flipbook": "flame_small",
+     "rate": 7,
+     "fireSpeed": 14,
+     "life": [
+      0.9,
+      1.4
+     ],
+     "speed": [
+      0.1,
+      0.3
+     ],
+     "spread": 0.2,
+     "spawnRadius": 0.08,
+     "gravity": [
+      0,
+      0.4,
+      0
+     ],
+     "drag": 1.5,
+     "size": [
+      0.3,
+      0.42
+     ],
+     "sizeEnd": 0.85,
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.9
+     ],
+     "colorEnd": [
+      1.0,
+      0.85,
+      0.7,
+      0.0
+     ],
+     "emissive": 1.5,
+     "softness": 0.15,
+     "fadeIn": 0.25,
+     "light": 4,
+     "lightColor": [
+      1.0,
+      0.55,
+      0.2
+     ],
+     "lightRadius": 5,
+     "flicker": 0.35,
+     "lightHeight": 0.3
+    }
+   ]
+  },
+  "fire_large": {
+   "emitters": [
+    {
+     "name": "body",
+     "flipbook": "flame_large",
+     "rate": 14,
+     "fireSpeed": 12,
+     "life": [
+      1.0,
+      1.6
+     ],
+     "speed": [
+      0.3,
+      0.8
+     ],
+     "spread": 0.3,
+     "spawnRadius": 0.7,
+     "gravity": [
+      0,
+      0.9,
+      0
+     ],
+     "drag": 1.0,
+     "size": [
+      1.4,
+      2.0
+     ],
+     "sizeEnd": 0.8,
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.85
+     ],
+     "colorEnd": [
+      1.0,
+      0.8,
+      0.7,
+      0.0
+     ],
+     "emissive": 1.8,
+     "softness": 0.5,
+     "fadeIn": 0.2,
+     "light": 16,
+     "lightColor": [
+      1.0,
+      0.5,
+      0.17
+     ],
+     "lightRadius": 14,
+     "flicker": 0.5,
+     "lightHeight": 1.2
+    },
+    {
+     "name": "tongues",
+     "flipbook": "flame_tongues",
+     "rate": 10,
+     "fireSpeed": 15,
+     "life": [
+      0.8,
+      1.2
+     ],
+     "speed": [
+      1.0,
+      2.0
+     ],
+     "spread": 0.35,
+     "spawnRadius": 0.8,
+     "gravity": [
+      0,
+      1.5,
+      0
+     ],
+     "drag": 0.8,
+     "size": [
+      0.8,
+      1.2
+     ],
+     "sizeEnd": 0.6,
+     "color": [
+      1.0,
+      0.9,
+      0.8,
+      0.8
+     ],
+     "colorEnd": [
+      0.9,
+      0.55,
+      0.4,
+      0.0
+     ],
+     "emissive": 1.4,
+     "softness": 0.5,
+     "fadeIn": 0.2,
+     "turbulence": 0.4
+    },
+    {
+     "name": "embers",
+     "sprite": "glow",
+     "blend": "additive",
+     "rate": 18,
+     "life": [
+      1.5,
+      3.0
+     ],
+     "speed": [
+      2.0,
+      4.0
+     ],
+     "spread": 0.5,
+     "spawnRadius": 0.8,
+     "gravity": [
+      0,
+      1.2,
+      0
+     ],
+     "drag": 0.6,
+     "size": [
+      0.025,
+      0.05
+     ],
+     "sizeEnd": 0.4,
+     "stretch": 0.02,
+     "color": [
+      1.0,
+      0.55,
+      0.15,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.25,
+      0.05,
+      0.0
+     ],
+     "emissive": 6,
+     "turbulence": 1.8,
+     "wind": 0.6,
+     "softness": 0,
+     "fadeIn": 0.05
+    },
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "rate": 10,
+     "life": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      2.0,
+      3.0
+     ],
+     "spread": 0.3,
+     "spawnRadius": 0.6,
+     "inherit": 0.0,
+     "gravity": [
+      0,
+      1.2,
+      0
+     ],
+     "drag": 0.4,
+     "size": [
+      1.2,
+      1.8
+     ],
+     "sizeEnd": 4.0,
+     "spin": 0.4,
+     "color": [
+      0.04,
+      0.04,
+      0.04,
+      0.55
+     ],
+     "colorEnd": [
+      0.12,
+      0.12,
+      0.12,
+      0.0
+     ],
+     "wind": 0.9,
+     "turbulence": 0.5,
+     "softness": 0.8,
+     "fadeIn": 0.3
+    }
+   ]
+  },
+  "engine_fire": {
+   "emitters": [
+    {
+     "name": "core",
+     "flipbook": "flame_large",
+     "rate": 12,
+     "fireSpeed": 14,
+     "life": [
+      0.8,
+      1.3
+     ],
+     "speed": [
+      0.3,
+      0.7
+     ],
+     "spread": 0.25,
+     "spawnRadius": 0.25,
+     "inherit": 0.8,
+     "gravity": [
+      0,
+      0.8,
+      0
+     ],
+     "drag": 1.2,
+     "size": [
+      0.7,
+      1.0
+     ],
+     "sizeEnd": 0.8,
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.85
+     ],
+     "colorEnd": [
+      1.0,
+      0.85,
+      0.75,
+      0.0
+     ],
+     "emissive": 1.6,
+     "softness": 0.3,
+     "fadeIn": 0.2,
+     "light": 9,
+     "lightColor": [
+      1.0,
+      0.5,
+      0.18
+     ],
+     "lightRadius": 9,
+     "flicker": 0.45,
+     "lightHeight": 0.7
+    },
+    {
+     "name": "tongues",
+     "flipbook": "flame_tongues",
+     "rate": 9,
+     "fireSpeed": 16,
+     "life": [
+      0.7,
+      1.1
+     ],
+     "speed": [
+      0.8,
+      1.6
+     ],
+     "spread": 0.35,
+     "spawnRadius": 0.3,
+     "inherit": 0.8,
+     "gravity": [
+      0,
+      1.5,
+      0
+     ],
+     "drag": 0.8,
+     "size": [
+      0.45,
+      0.7
+     ],
+     "sizeEnd": 0.6,
+     "color": [
+      1.0,
+      0.9,
+      0.8,
+      0.8
+     ],
+     "colorEnd": [
+      0.9,
+      0.6,
+      0.45,
+      0.0
+     ],
+     "emissive": 1.3,
+     "softness": 0.3,
+     "fadeIn": 0.2,
+     "turbulence": 0.4
+    },
+    {
+     "name": "embers",
+     "sprite": "glow",
+     "blend": "additive",
+     "rate": 10,
+     "life": [
+      1.0,
+      2.5
+     ],
+     "speed": [
+      1.5,
+      3.5
+     ],
+     "spread": 0.6,
+     "spawnRadius": 0.3,
+     "inherit": 0.6,
+     "gravity": [
+      0,
+      1.2,
+      0
+     ],
+     "drag": 0.7,
+     "size": [
+      0.025,
+      0.045
+     ],
+     "sizeEnd": 0.4,
+     "stretch": 0.02,
+     "color": [
+      1.0,
+      0.55,
+      0.15,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.25,
+      0.05,
+      0.0
+     ],
+     "emissive": 6,
+     "turbulence": 1.6,
+     "wind": 0.6,
+     "softness": 0,
+     "fadeIn": 0.05
+    },
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "rate": 14,
+     "life": [
+      2.0,
+      3.5
+     ],
+     "speed": [
+      1.2,
+      2.0
+     ],
+     "spread": 0.35,
+     "spawnRadius": 0.2,
+     "inherit": 0.6,
+     "gravity": [
+      0,
+      1.0,
+      0
+     ],
+     "drag": 0.5,
+     "size": [
+      0.5,
+      0.8
+     ],
+     "sizeEnd": 5.0,
+     "spin": 0.5,
+     "color": [
+      0.05,
+      0.05,
+      0.05,
+      0.6
+     ],
+     "colorEnd": [
+      0.15,
+      0.15,
+      0.15,
+      0.0
+     ],
+     "wind": 0.8,
+     "turbulence": 0.6,
+     "softness": 0.5,
+     "fadeIn": 0.25
+    }
+   ]
+  },
+  "muzzle_flash": {
+   "emitters": [
+    {
+     "name": "flash",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 3,
+     "life": [
+      0.035,
+      0.06
+     ],
+     "speed": [
+      0.5,
+      2.0
+     ],
+     "spread": 0.25,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      0.18,
+      0.28
+     ],
+     "sizeEnd": 1.4,
+     "color": [
+      1.0,
+      0.82,
+      0.45,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.45,
+      0.15,
+      0.0
+     ],
+     "emissive": 9,
+     "softness": 0,
+     "fadeIn": 0,
+     "light": 6,
+     "lightColor": [
+      1.0,
+      0.7,
+      0.35
+     ],
+     "lightRadius": 7,
+     "flicker": 0.2,
+     "lightHeight": 0.0
+    },
+    {
+     "name": "sparks",
+     "sprite": "spark",
+     "blend": "additive",
+     "burst": 6,
+     "life": [
+      0.04,
+      0.09
+     ],
+     "speed": [
+      8,
+      16
+     ],
+     "spread": 0.18,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      0.012,
+      0.02
+     ],
+     "sizeEnd": 0.5,
+     "stretch": 0.02,
+     "color": [
+      1.0,
+      0.8,
+      0.4,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.4,
+      0.1,
+      0.0
+     ],
+     "emissive": 6,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "burst": 3,
+     "life": [
+      0.5,
+      0.9
+     ],
+     "speed": [
+      0.4,
+      1.2
+     ],
+     "spread": 0.4,
+     "gravity": [
+      0,
+      0.35,
+      0
+     ],
+     "drag": 2.5,
+     "size": [
+      0.06,
+      0.1
+     ],
+     "sizeEnd": 4.0,
+     "spin": 1.5,
+     "color": [
+      0.75,
+      0.74,
+      0.72,
+      0.35
+     ],
+     "colorEnd": [
+      0.8,
+      0.8,
+      0.8,
+      0.0
+     ],
+     "turbulence": 0.3,
+     "wind": 0.5,
+     "fadeIn": 0.05
+    }
+   ]
+  },
+  "bullet_impact": {
+   "emitters": [
+    {
+     "name": "dust",
+     "sprite": "dust",
+     "burst": 8,
+     "life": [
+      0.35,
+      0.8
+     ],
+     "speed": [
+      0.8,
+      2.6
+     ],
+     "spread": 0.55,
+     "gravity": [
+      0,
+      -2.5,
+      0
+     ],
+     "drag": 3.0,
+     "size": [
+      0.05,
+      0.1
+     ],
+     "sizeEnd": 3.0,
+     "spin": 2,
+     "color": [
+      0.55,
+      0.52,
+      0.48,
+      0.7
+     ],
+     "colorEnd": [
+      0.6,
+      0.58,
+      0.55,
+      0.0
+     ],
+     "softness": 0.05,
+     "fadeIn": 0.02,
+     "wind": 0.3
+    },
+    {
+     "name": "chips",
+     "sprite": "debris",
+     "burst": 6,
+     "life": [
+      0.4,
+      0.9
+     ],
+     "speed": [
+      2,
+      5
+     ],
+     "spread": 0.7,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.3,
+     "size": [
+      0.008,
+      0.018
+     ],
+     "sizeEnd": 1.0,
+     "spin": 18,
+     "color": [
+      0.35,
+      0.33,
+      0.3,
+      1.0
+     ],
+     "colorEnd": [
+      0.35,
+      0.33,
+      0.3,
+      0.0
+     ],
+     "collide": true,
+     "bounce": 0.3,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "spark",
+     "sprite": "spark",
+     "blend": "additive",
+     "burst": 3,
+     "life": [
+      0.05,
+      0.12
+     ],
+     "speed": [
+      3,
+      7
+     ],
+     "spread": 0.8,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "size": [
+      0.008,
+      0.014
+     ],
+     "sizeEnd": 0.5,
+     "stretch": 0.02,
+     "color": [
+      1.0,
+      0.85,
+      0.5,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.4,
+      0.1,
+      0.0
+     ],
+     "emissive": 5,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "bullet_metal": {
+   "emitters": [
+    {
+     "name": "sparks",
+     "sprite": "spark",
+     "blend": "additive",
+     "burst": 14,
+     "life": [
+      0.08,
+      0.25
+     ],
+     "speed": [
+      4,
+      10
+     ],
+     "spread": 0.7,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.5,
+     "size": [
+      0.01,
+      0.018
+     ],
+     "sizeEnd": 0.5,
+     "stretch": 0.03,
+     "color": [
+      1.0,
+      0.8,
+      0.45,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.35,
+      0.08,
+      0.0
+     ],
+     "emissive": 7,
+     "collide": true,
+     "bounce": 0.3,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "flash",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 1,
+     "life": [
+      0.04,
+      0.06
+     ],
+     "speed": [
+      0,
+      0.1
+     ],
+     "size": [
+      0.12,
+      0.16
+     ],
+     "sizeEnd": 1.3,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "color": [
+      1.0,
+      0.85,
+      0.6,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.5,
+      0.2,
+      0.0
+     ],
+     "emissive": 4,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "blood_hit": {
+   "emitters": [
+    {
+     "name": "spray",
+     "sprite": "droplet",
+     "burst": 26,
+     "life": [
+      0.35,
+      0.8
+     ],
+     "speed": [
+      1.2,
+      4.0
+     ],
+     "spread": 0.45,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.8,
+     "size": [
+      0.012,
+      0.03
+     ],
+     "sizeEnd": 0.8,
+     "color": [
+      0.32,
+      0.015,
+      0.01,
+      1.0
+     ],
+     "colorEnd": [
+      0.22,
+      0.01,
+      0.01,
+      0.0
+     ],
+     "lit": 1.0,
+     "collide": true,
+     "bounce": 0.05,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "mist",
+     "sprite": "smoke",
+     "burst": 3,
+     "life": [
+      0.2,
+      0.4
+     ],
+     "speed": [
+      0.6,
+      1.5
+     ],
+     "spread": 0.5,
+     "gravity": [
+      0,
+      -1.0,
+      0
+     ],
+     "drag": 4.0,
+     "size": [
+      0.06,
+      0.1
+     ],
+     "sizeEnd": 2.5,
+     "color": [
+      0.35,
+      0.02,
+      0.02,
+      0.55
+     ],
+     "colorEnd": [
+      0.3,
+      0.02,
+      0.02,
+      0.0
+     ],
+     "softness": 0.05,
+     "fadeIn": 0.02
+    }
+   ]
+  },
+  "explosion": {
+   "emitters": [
+    {
+     "name": "fireball",
+     "flipbook": "flame_large",
+     "burst": 22,
+     "life": [
+      0.6,
+      1.1
+     ],
+     "speed": [
+      4,
+      11
+     ],
+     "spread": 1.0,
+     "spawnRadius": 1.5,
+     "gravity": [
+      0,
+      2.0,
+      0
+     ],
+     "drag": 2.2,
+     "size": [
+      2.6,
+      4.2
+     ],
+     "sizeEnd": 1.6,
+     "color": [
+      1.0,
+      0.95,
+      0.85,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.55,
+      0.3,
+      0.0
+     ],
+     "emissive": 3.0,
+     "softness": 0.5,
+     "fadeIn": 0.02,
+     "light": 80,
+     "lightColor": [
+      1.0,
+      0.55,
+      0.2
+     ],
+     "lightRadius": 35,
+     "flicker": 0.4,
+     "lightHeight": 2.0
+    },
+    {
+     "name": "smoke",
+     "sprite": "smoke",
+     "burst": 16,
+     "life": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      2,
+      6
+     ],
+     "spread": 1.0,
+     "spawnRadius": 1.5,
+     "gravity": [
+      0,
+      1.5,
+      0
+     ],
+     "drag": 0.8,
+     "size": [
+      2.5,
+      4.0
+     ],
+     "sizeEnd": 3.0,
+     "spin": 0.4,
+     "color": [
+      0.06,
+      0.055,
+      0.05,
+      0.85
+     ],
+     "colorEnd": [
+      0.12,
+      0.11,
+      0.1,
+      0.0
+     ],
+     "softness": 0.6,
+     "fadeIn": 0.15
+    },
+    {
+     "name": "chunks",
+     "sprite": "debris",
+     "burst": 30,
+     "life": [
+      1.5,
+      3.0
+     ],
+     "speed": [
+      6,
+      16
+     ],
+     "spread": 1.0,
+     "gravity": [
+      0,
+      -9.81,
+      0
+     ],
+     "drag": 0.15,
+     "size": [
+      0.06,
+      0.16
+     ],
+     "spin": 12,
+     "color": [
+      0.12,
+      0.12,
+      0.12,
+      1.0
+     ],
+     "colorEnd": [
+      0.12,
+      0.12,
+      0.12,
+      0.0
+     ],
+     "collide": true,
+     "bounce": 0.25,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "embers",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 70,
+     "life": [
+      0.8,
+      2.0
+     ],
+     "speed": [
+      6,
+      18
+     ],
+     "spread": 1.0,
+     "spawnRadius": 1.0,
+     "gravity": [
+      0,
+      -4.0,
+      0
+     ],
+     "drag": 0.5,
+     "size": [
+      0.04,
+      0.08
+     ],
+     "sizeEnd": 0.3,
+     "stretch": 0.03,
+     "color": [
+      1.0,
+      0.6,
+      0.2,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.3,
+      0.05,
+      0.0
+     ],
+     "emissive": 7,
+     "softness": 0,
+     "fadeIn": 0.02
+    }
+   ]
+  },
+  "missile_smoke": {
+   "emitters": [
+    {
+     "name": "trail",
+     "sprite": "smoke",
+     "burst": 2,
+     "life": [
+      1.2,
+      2.0
+     ],
+     "speed": [
+      0.2,
+      0.6
+     ],
+     "spread": 0.4,
+     "gravity": [
+      0,
+      0.3,
+      0
+     ],
+     "drag": 0.5,
+     "size": [
+      0.35,
+      0.5
+     ],
+     "sizeEnd": 3.5,
+     "spin": 0.3,
+     "color": [
+      0.75,
+      0.75,
+      0.74,
+      0.55
+     ],
+     "colorEnd": [
+      0.8,
+      0.8,
+      0.8,
+      0.0
+     ],
+     "softness": 0.5,
+     "fadeIn": 0.05
+    },
+    {
+     "name": "flame",
+     "sprite": "glow",
+     "blend": "additive",
+     "burst": 1,
+     "life": [
+      0.05,
+      0.08
+     ],
+     "speed": [
+      0,
+      0
+     ],
+     "spread": 0,
+     "size": [
+      0.5,
+      0.6
+     ],
+     "sizeEnd": 0.2,
+     "color": [
+      1.0,
+      0.7,
+      0.3,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.4,
+      0.1,
+      0.0
+     ],
+     "emissive": 8,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  },
+  "afterburner": {
+   "emitters": [
+    {
+     "name": "core",
+     "sprite": "glow",
+     "blend": "additive",
+     "rate": 420,
+     "life": [
+      0.05,
+      0.08
+     ],
+     "speed": [
+      34,
+      46
+     ],
+     "spread": 0.04,
+     "spawnRadius": 0.12,
+     "inherit": 1.0,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "drag": 0,
+     "size": [
+      0.95,
+      1.15
+     ],
+     "sizeEnd": 0.35,
+     "color": [
+      0.75,
+      0.82,
+      1.0,
+      1.0
+     ],
+     "colorEnd": [
+      1.0,
+      0.55,
+      0.2,
+      0.0
+     ],
+     "emissive": 14,
+     "softness": 0,
+     "fadeIn": 0,
+     "light": 9,
+     "lightColor": [
+      1.0,
+      0.62,
+      0.3
+     ],
+     "lightRadius": 12,
+     "flicker": 0.25,
+     "lightHeight": 0.0
+    },
+    {
+     "name": "diamonds",
+     "sprite": "glow",
+     "blend": "additive",
+     "rate": 160,
+     "life": [
+      0.08,
+      0.12
+     ],
+     "speed": [
+      40,
+      52
+     ],
+     "spread": 0.02,
+     "spawnRadius": 0.05,
+     "inherit": 1.0,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "drag": 0,
+     "size": [
+      0.45,
+      0.6
+     ],
+     "sizeEnd": 0.12,
+     "color": [
+      1.0,
+      0.85,
+      0.6,
+      0.9
+     ],
+     "colorEnd": [
+      1.0,
+      0.4,
+      0.15,
+      0.0
+     ],
+     "emissive": 10,
+     "softness": 0,
+     "fadeIn": 0
+    },
+    {
+     "name": "halo",
+     "sprite": "glow",
+     "blend": "additive",
+     "rate": 90,
+     "life": [
+      0.03,
+      0.05
+     ],
+     "speed": [
+      2,
+      6
+     ],
+     "spread": 0.1,
+     "spawnRadius": 0.0,
+     "inherit": 1.0,
+     "gravity": [
+      0,
+      0,
+      0
+     ],
+     "drag": 0,
+     "size": [
+      1.7,
+      2.1
+     ],
+     "sizeEnd": 1.2,
+     "color": [
+      1.0,
+      0.6,
+      0.25,
+      0.45
+     ],
+     "colorEnd": [
+      1.0,
+      0.45,
+      0.15,
+      0.0
+     ],
+     "emissive": 5,
+     "softness": 0,
+     "fadeIn": 0
+    }
+   ]
+  }
+ }
+}

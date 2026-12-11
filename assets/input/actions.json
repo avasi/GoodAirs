@@ -1,0 +1,27 @@
+{
+  "format": "bv-input-1",
+  "actions": {
+    "adelante":   {"bind": ["key:W", "pad:LeftY-"]},
+    "atras":      {"bind": ["key:S", "pad:LeftY+"]},
+    "izquierda":  {"bind": ["key:A", "pad:LeftX-"]},
+    "derecha":    {"bind": ["key:D", "pad:LeftX+"]},
+    "correr":     {"bind": ["key:Shift", "pad:LeftStick"]},
+    "saltar":     {"bind": ["key:Space", "pad:South"]},
+    "subir_auto": {"bind": ["key:F", "pad:North"]},
+    "usar":       {"bind": ["key:E", "pad:East"]},
+    "recargar":   {"bind": ["key:R", "pad:West"]},
+    "bocina":     {"bind": ["key:H", "pad:RightStick"]},
+    "radio":      {"bind": ["key:Q", "pad:DpadRight"]},
+    "mision":     {"bind": ["key:M", "pad:Back"]},
+    "pausa":      {"bind": ["key:P", "pad:Start"]},
+    "pistola":    {"bind": ["key:Num1", "pad:DpadUp"]},
+    "rifle":      {"bind": ["key:Num2", "pad:DpadLeft"]},
+    "disparar":   {"bind": ["mouse:Left", "pad:RightTrigger"]},
+    "apuntar":    {"bind": ["mouse:Right", "pad:LeftTrigger"]},
+    "acelerar":   {"bind": ["key:W", "pad:RightTrigger"]},
+    "frenar":     {"bind": ["key:S", "pad:LeftTrigger"]},
+    "volante":    {"negative": ["key:A", "pad:LeftX-"], "positive": ["key:D", "pad:LeftX+"]},
+    "mirar_x":    {"negative": ["pad:RightX-"], "positive": ["pad:RightX+"]},
+    "mirar_y":    {"negative": ["pad:RightY-"], "positive": ["pad:RightY+"]}
+  }
+}

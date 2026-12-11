@@ -1,0 +1,28 @@
+{
+  "format": "bv-skelmap-1",
+  "hips": {"source": "Hips", "target": "pelvis"},
+  "bones": [
+    {"source": "Hips", "target": "pelvis", "aim": "spine_01"},
+    {"source": "Chest", "target": "spine_01", "aim": "spine_02"},
+    {"source": "Chest2", "target": "spine_02", "aim": "spine_03"},
+    {"source": "Chest4", "target": "spine_03", "aim": "neck_01"},
+    {"source": "Neck", "target": "neck_01", "aim": "Head"},
+    {"source": "Head", "target": "Head"},
+    {"source": "LeftCollar", "target": "clavicle_l", "aim": "upperarm_l"},
+    {"source": "LeftShoulder", "target": "upperarm_l", "aim": "lowerarm_l"},
+    {"source": "LeftElbow", "target": "lowerarm_l", "aim": "hand_l"},
+    {"source": "LeftWrist", "target": "hand_l"},
+    {"source": "RightCollar", "target": "clavicle_r", "aim": "upperarm_r"},
+    {"source": "RightShoulder", "target": "upperarm_r", "aim": "lowerarm_r"},
+    {"source": "RightElbow", "target": "lowerarm_r", "aim": "hand_r"},
+    {"source": "RightWrist", "target": "hand_r"},
+    {"source": "LeftHip", "target": "thigh_l", "aim": "calf_l"},
+    {"source": "LeftKnee", "target": "calf_l", "aim": "foot_l"},
+    {"source": "LeftAnkle", "target": "foot_l", "aim": "ball_l"},
+    {"source": "LeftToe", "target": "ball_l"},
+    {"source": "RightHip", "target": "thigh_r", "aim": "calf_r"},
+    {"source": "RightKnee", "target": "calf_r", "aim": "foot_r"},
+    {"source": "RightAnkle", "target": "foot_r", "aim": "ball_r"},
+    {"source": "RightToe", "target": "ball_r"}
+  ]
+}

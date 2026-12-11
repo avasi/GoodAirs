@@ -1,0 +1,30 @@
+{
+  "format": "bv-skeldef-1",
+  "comment": "La gente de la calle: los 22 huesos del paquete gente.json (nombres de Mixamo) con las proporciones del cuerpo de referencia, mas un hueso 'root' en el piso del que cuelga la cadera (lleva el root motion). Los demas cuerpos usan los mismos clips: cada uno se anima como este cuerpo escalado.",
+  "from": "../../characters/gente.json",
+  "body": "Male_Character_01",
+  "addRoot": "root",
+  "roles": {"root": "root", "hips": "Hips", "head": "Head", "footL": "LeftFoot", "footR": "RightFoot", "ballL": "LeftToeBase", "ballR": "RightToeBase"},
+  "virtual": [],
+  "bodies": [
+    {"joint": "Hips", "shape": "box", "to": "Spine", "half": [0.10, 0.07, 0.08], "mass": 11.0},
+    {"joint": "Spine", "shape": "box", "to": "Spine1", "half": [0.11, 0.06, 0.08], "mass": 8.0, "limit": [18, 24, -16, 16], "center": [8, 0]},
+    {"joint": "Spine1", "shape": "box", "to": "Spine2", "half": [0.115, 0.07, 0.085], "mass": 8.0, "limit": [25, 24, -20, 20], "center": [-3, 0]},
+    {"joint": "Spine2", "shape": "box", "to": "Neck", "half": [0.14, 0.08, 0.10], "mass": 9.0, "limit": [32, 44, -22, 22], "center": [-4, 0]},
+    {"joint": "Head", "shape": "sphere", "length": 0.20, "radius": 0.10, "mass": 5.5, "limit": [40, 40, -66, 66], "center": [6, 0]},
+    {"joint": "LeftShoulder", "shape": "capsule", "to": "LeftArm", "radius": 0.05, "mass": 1.5, "limit": [26, 46, -18, 18], "center": [0, -27]},
+    {"joint": "LeftArm", "shape": "capsule", "to": "LeftForeArm", "radius": 0.045, "mass": 2.1, "limit": [130, 130, -178, 178], "center": [0, 24]},
+    {"joint": "LeftForeArm", "shape": "capsule", "to": "LeftHand", "radius": 0.033, "mass": 1.2, "limit": [85, 30, -60, 60], "center": [-60, 0]},
+    {"joint": "LeftHand", "shape": "box", "length": 0.09, "half": [0.03, 0.045, 0.012], "mass": 0.5, "limit": [55, 55, -45, 72], "center": [0, 0]},
+    {"joint": "RightShoulder", "shape": "capsule", "to": "RightArm", "radius": 0.05, "mass": 1.5, "limit": [26, 46, -18, 18], "center": [0, -27]},
+    {"joint": "RightArm", "shape": "capsule", "to": "RightForeArm", "radius": 0.045, "mass": 2.1, "limit": [130, 130, -178, 178], "center": [0, -24]},
+    {"joint": "RightForeArm", "shape": "capsule", "to": "RightHand", "radius": 0.033, "mass": 1.2, "limit": [85, 30, -60, 60], "center": [-60, 0]},
+    {"joint": "RightHand", "shape": "box", "length": 0.09, "half": [0.03, 0.045, 0.012], "mass": 0.5, "limit": [55, 55, -72, 45], "center": [0, 0]},
+    {"joint": "LeftUpLeg", "shape": "capsule", "to": "LeftLeg", "radius": 0.075, "mass": 7.5, "limit": [75, 40, -38, 38], "center": [-16, 0]},
+    {"joint": "LeftLeg", "shape": "capsule", "to": "LeftFoot", "radius": 0.055, "mass": 3.5, "limit": [80, 20, -60, 60], "center": [66, 0]},
+    {"joint": "LeftFoot", "shape": "box", "to": "LeftToeBase", "half": [0.045, 0.08, 0.025], "shift": [0, 0.025, 0], "mass": 1.0, "limit": [48, 45, -40, 40], "center": [-12, 0]},
+    {"joint": "RightUpLeg", "shape": "capsule", "to": "RightLeg", "radius": 0.075, "mass": 7.5, "limit": [75, 40, -38, 38], "center": [-16, 0]},
+    {"joint": "RightLeg", "shape": "capsule", "to": "RightFoot", "radius": 0.055, "mass": 3.5, "limit": [80, 20, -60, 60], "center": [66, 0]},
+    {"joint": "RightFoot", "shape": "box", "to": "RightToeBase", "half": [0.045, 0.08, 0.025], "shift": [0, 0.025, 0], "mass": 1.0, "limit": [48, 45, -40, 40], "center": [-12, 0]}
+  ]
+}

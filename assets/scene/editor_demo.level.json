@@ -1,0 +1,23 @@
+{
+  "format": "bv-level-1",
+  "source": "",
+  "comment": "Nivel de muestra para el editor (F10): el juego lo pone con el origen donde arranca el jugador (City::spawnPoint). Se edita en el juego y se guarda aca.",
+  "instances": [
+    {"name": "farol_editor_1", "prefab": "farol", "position": [6, 5, 4], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1], "movable": false},
+    {"name": "vidriera_editor", "prefab": "vidriera", "position": [-7, 3, 6], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1], "movable": false}
+  ],
+  "lights": [
+    {"name": "luz_roja", "type": "point", "position": [4, 2.5, -6], "color": [1, 0.15, 0.1], "intensity": 60, "range": 9},
+    {"name": "luz_verde", "type": "point", "position": [-4, 2.5, -6], "color": [0.15, 1, 0.3], "intensity": 60, "range": 9},
+    {"name": "foco_azul", "type": "spot", "position": [0, 6, -12], "direction": [0, -0.94, 0.34], "color": [0.3, 0.5, 1], "intensity": 200, "range": 18, "spot": [35, 20]}
+  ],
+  "markers": [
+    {"name": "editor_salida", "kind": "spawn", "node": "salida", "position": [0, 0, 3], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1]},
+    {"name": "editor_ruta_01", "kind": "marker", "node": "ruta_01", "position": [8, 0, -10]},
+    {"name": "editor_ruta_02", "kind": "marker", "node": "ruta_02", "position": [-8, 0, -18]}
+  ],
+  "triggers": [
+    {"name": "editor_zona", "shape": "box", "center": [0, 1.5, -20], "rotation": [0, 0, 0, 1], "halfExtents": [6, 1.5, 4], "onEnter": "editor_entra", "onExit": "editor_sale"},
+    {"name": "editor_bola", "shape": "sphere", "center": [10, 1, -2], "radius": 1.5, "onEnter": "editor_toca"}
+  ]
+}

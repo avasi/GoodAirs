@@ -1,0 +1,114 @@
+{
+  "format": "bv-skelmap-1",
+  "hips": {
+    "source": "Hips",
+    "target": "pelvis"
+  },
+  "bones": [
+    {
+      "source": "Hips",
+      "target": "pelvis",
+      "aim": "spine_01"
+    },
+    {
+      "source": "LowerBack",
+      "target": "spine_01",
+      "aim": "spine_02"
+    },
+    {
+      "source": "Spine",
+      "target": "spine_02",
+      "aim": "spine_03"
+    },
+    {
+      "source": "Neck",
+      "target": "spine_03",
+      "aim": "neck_01"
+    },
+    {
+      "source": "Neck1",
+      "target": "neck_01",
+      "aim": "Head"
+    },
+    {
+      "source": "Head",
+      "target": "Head"
+    },
+    {
+      "source": "LeftShoulder",
+      "target": "clavicle_l",
+      "aim": "upperarm_l"
+    },
+    {
+      "source": "LeftArm",
+      "target": "upperarm_l",
+      "aim": "lowerarm_l"
+    },
+    {
+      "source": "LeftForeArm",
+      "target": "lowerarm_l",
+      "aim": "hand_l"
+    },
+    {
+      "source": "LeftHand",
+      "target": "hand_l"
+    },
+    {
+      "source": "RightShoulder",
+      "target": "clavicle_r",
+      "aim": "upperarm_r"
+    },
+    {
+      "source": "RightArm",
+      "target": "upperarm_r",
+      "aim": "lowerarm_r"
+    },
+    {
+      "source": "RightForeArm",
+      "target": "lowerarm_r",
+      "aim": "hand_r"
+    },
+    {
+      "source": "RightHand",
+      "target": "hand_r"
+    },
+    {
+      "source": "LeftUpLeg",
+      "target": "thigh_l",
+      "aim": "calf_l"
+    },
+    {
+      "source": "LeftLeg",
+      "target": "calf_l",
+      "aim": "foot_l"
+    },
+    {
+      "source": "LeftFoot",
+      "target": "foot_l",
+      "aim": "ball_l"
+    },
+    {
+      "source": "LeftToeBase",
+      "target": "ball_l"
+    },
+    {
+      "source": "RightUpLeg",
+      "target": "thigh_r",
+      "aim": "calf_r"
+    },
+    {
+      "source": "RightLeg",
+      "target": "calf_r",
+      "aim": "foot_r"
+    },
+    {
+      "source": "RightFoot",
+      "target": "foot_r",
+      "aim": "ball_r"
+    },
+    {
+      "source": "RightToeBase",
+      "target": "ball_r"
+    }
+  ]
+}

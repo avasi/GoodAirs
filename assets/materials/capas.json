@@ -1,0 +1,9 @@
+{
+  "format": "bv-layered-1",
+  "comment": "Materiales en capas del juego (se cargan con ?capas=1 en la pagina o BV_CAPAS=1). Pintura de auto: laca y escamas de metal.",
+  "materials": [
+    { "kind": 7,
+      "clearcoat": { "weight": 1, "roughness": 0.03, "ior": 1.5, "tint": [1, 1, 1] },
+      "flakes": { "density": 2200, "tilt": 0.3, "cover": 0.55, "roughness": 0.25 } }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "format": "bv-animsource-1",
+  "name": "100STYLE",
+  "url": "https://www.ianxmason.com/100style/",
+  "license": "CC-BY-4.0",
+  "attribution": "100STYLE dataset: Ian Mason, Sebastian Starke and Taku Komura, \"Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases\" (2022). CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "allowPublicBuild": true,
+  "allowEngineRedistribution": true,
+  "allowAiProcessing": true,
+  "files": "*.bvh",
+  "units": 0.01,
+  "up": "+y",
+  "forward": "+z",
+  "frameCuts": "Frame_Cuts.csv",
+  "skeletonMap": "skeleton_map.json",
+  "mirror": false,
+  "run": ["*_FR", "*_BR"],
+  "rootSmooth": 0.2,
+  "precision": 0.001,
+  "notes": "Verificado con los BVH reales (estilo Neutral): centimetros, Y arriba, mirando a +Z, 60 cuadros por segundo, reposo en T. Chest3 queda sin par a proposito: spine_03 copia de Chest4, que ya incluye su giro. Los espejos no se guardan: el motor espeja al muestrear."
+}

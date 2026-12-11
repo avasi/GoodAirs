@@ -1,0 +1,45 @@
+{
+ "comment": "Edificios escaneados: la malla entra por streaming al acercarse. Lo chico (contorno, colision) queda en <nombre>.bounds.json y se carga al empezar.",
+ "resources": [
+  {
+   "name": "landmarks/pink_house",
+   "type": "mesh",
+   "file": "landmarks/pink_house.json",
+   "bounds": [
+    "format",
+    "atlasSize",
+    "replaces",
+    "replacesLandmark",
+    "collisionWalls",
+    "collisionMesh",
+    "alpha",
+    "decals",
+    "doors",
+    "interior",
+    "source",
+    "places",
+    "title"
+   ]
+  },
+  {
+   "name": "landmarks/obelisk",
+   "type": "mesh",
+   "file": "landmarks/obelisk.json",
+   "bounds": [
+    "format",
+    "atlasSize",
+    "replaces",
+    "replacesLandmark",
+    "collisionWalls",
+    "collisionMesh",
+    "alpha",
+    "decals",
+    "doors",
+    "interior",
+    "source",
+    "places",
+    "title"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "bv-vehicle-data-1",
+  "comment": "Que vehiculos existen y cuales salen en la calle. vehicles: modelName (la malla de vehicles/autos.json), gameName, handlingId (bloque de handling.json), vehicleClass y skins (pinturas permitidas; vacio = todas). population: por grupo (calle, taxi), que modelo y pintura sale y con que peso (mas peso, mas seguido).",
+  "vehicles": [
+    {"modelName": "car",       "gameName": "Sedan grande",  "handlingId": "SEDAN_GRANDE", "vehicleClass": "sedan"},
+    {"modelName": "car2",      "gameName": "Compacto",      "handlingId": "COMPACTO",     "vehicleClass": "compacto"},
+    {"modelName": "car3",      "gameName": "Chiquito",      "handlingId": "CHICO",        "vehicleClass": "compacto"},
+    {"modelName": "car4",      "gameName": "Familiar",      "handlingId": "FAMILIAR",     "vehicleClass": "familiar"},
+    {"modelName": "car5",      "gameName": "Sedan",         "handlingId": "SEDAN",        "vehicleClass": "sedan"},
+    {"modelName": "car5_taxi", "gameName": "Taxi",          "handlingId": "TAXI",         "vehicleClass": "taxi"},
+    {"modelName": "car8",      "gameName": "Utilitario",    "handlingId": "UTILITARIO",   "vehicleClass": "utilitario"},
+    {"modelName": "vantera_gt", "gameName": "Vantera GT",   "handlingId": "VANTERA_GT",   "vehicleClass": "deportivo"},
+    {"modelName": "kaltmann_k4", "gameName": "Kaltmann K4", "handlingId": "KALTMANN_K4",  "vehicleClass": "deportivo"},
+    {"modelName": "brenner_fleta", "gameName": "Brenner Fleta", "handlingId": "BRENNER_FLETA", "vehicleClass": "utilitario"},
+    {"modelName": "agreste_sudestada", "gameName": "Agreste Sudestada E7", "handlingId": "AGRESTE_SUDESTADA", "vehicleClass": "colectivo"}
+  ],
+  "population": {
+    "comment_vantera": "Por ahora la calle es toda de autos de alto detalle (Vantera GT, Kaltmann K4 y la van Brenner Fleta, una de cada cinco, con ploteos de empresas segun los pesos de su liveries.json) en varios colores (prueba del auto de alto detalle). Los modelos PSX siguen registrados arriba.",
+    "calle": [
+      {"model": "vantera_gt", "skin": "blue"},   {"model": "vantera_gt", "skin": "black"},  {"model": "vantera_gt", "skin": "silver"},
+      {"model": "vantera_gt", "skin": "white"},  {"model": "vantera_gt", "skin": "red"},    {"model": "vantera_gt", "skin": "graphite"},
+      {"model": "vantera_gt", "skin": "green"},  {"model": "vantera_gt", "skin": "yellow", "weight": 0.4},
+      {"model": "kaltmann_k4", "skin": "racing_green"}, {"model": "kaltmann_k4", "skin": "black"}, {"model": "kaltmann_k4", "skin": "silver"},
+      {"model": "kaltmann_k4", "skin": "white"},  {"model": "kaltmann_k4", "skin": "guards_red"}, {"model": "kaltmann_k4", "skin": "miami_blue"},
+      {"model": "kaltmann_k4", "skin": "chalk"},  {"model": "kaltmann_k4", "skin": "orange", "weight": 0.4},
+      {"model": "brenner_fleta", "skin": "white", "weight": 0.247},
+      {"model": "brenner_fleta", "skin": "silver", "weight": 0.247},
+      {"model": "brenner_fleta", "skin": "grey", "weight": 0.247},
+      {"model": "brenner_fleta", "skin": "mercado_preso", "weight": 0.493},
+      {"model": "brenner_fleta", "skin": "chorreo_argentino", "weight": 0.37},
+      {"model": "brenner_fleta", "skin": "andiamo", "weight": 0.346},
+      {"model": "brenner_fleta", "skin": "don_burbuja", "weight": 0.197},
+      {"model": "brenner_fleta", "skin": "mudanzas_tortuga", "weight": 0.197},
+      {"model": "brenner_fleta", "skin": "chau_bicho", "weight": 0.173},
+      {"model": "brenner_fleta", "skin": "municipalidad_buenos_vientos", "weight": 0.247},
+      {"model": "brenner_fleta", "skin": "buen_viento", "weight": 0.247},
+      {"model": "brenner_fleta", "skin": "dr_mascota", "weight": 0.197},
+      {"model": "brenner_fleta", "skin": "petpet", "weight": 0.148},
+      {"model": "brenner_fleta", "skin": "michi_firulais", "weight": 0.148},
+      {"model": "brenner_fleta", "skin": "atlas", "weight": 0.247}, {"model": "brenner_fleta", "skin": "croto_express", "weight": 0.346}
+    ],
+    "taxi": [
+      {"model": "vantera_gt", "skin": "taxi"}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": "bv-animsource-1",
+  "name": "ACCAD Open Motion Project",
+  "url": "https://accad.osu.edu/research/motion-lab/system-data",
+  "license": "CC-BY-3.0",
+  "attribution": "Open Motion Project by ACCAD/The Ohio State University, licensed under a Creative Commons Attribution 3.0 Unported License.",
+  "allowPublicBuild": true,
+  "allowEngineRedistribution": true,
+  "allowAiProcessing": true,
+  "files": "*.bvh",
+  "units": 0.01,
+  "up": "+y",
+  "forward": "+z",
+  "skeletonMap": "skeleton_map.json",
+  "mirror": false,
+  "rootSmooth": 0.2,
+  "precision": 0.001,
+  "sampleRate": 60,
+  "toeHeight": 0.0,
+  "run": [
+    "*Run*",
+    "*Skip*"
+  ],
+  "reference": [
+    {
+      "files": "Female1_*",
+      "file": "Female1_A01_Stand.bvh",
+      "frame": 0
+    },
+    {
+      "files": "Male1_*",
+      "file": "Male1_A1_Stand.bvh",
+      "frame": 0
+    },
+    {
+      "files": "Male2_*",
+      "file": "Male2_A1_Stand.bvh",
+      "frame": 0
+    }
+  ],
+  "notes": "Open Motion Project de ACCAD (Ohio State), para la gente (people/people.vskel). Tres actores en BVH a 30 cuadros por segundo (se cocina a 60), en centimetros: Female 1, Male 1 y Male 2. Traen quieto, arrancar, frenar, caminar y doblar a 45, 90, 135 y 180 grados. Solo Female 1 pasa el control de postura en todas sus caminatas (rodilla a 5 grados, las dos parejas); Male 1 queda en el limite (7 a 10 grados) y Male 2 no pasa (la izquierda queda a 11 a 14). reference: el reposo de estos BVH no es una pose parada (trae el tronco y los brazos acostados sobre un eje), asi que la referencia para reasignar es el primer cuadro de la toma de parado de cada actor. levelFloor: el piso cambia hasta 4 cm de una toma a otra y viene inclinado hasta 1,5%, y el pie de la actriz no mide lo mismo que el de la gente; cada clip se nivela por la punta del pie de apoyo. La licencia (CC BY 3.0) permite vender y redistribuir con atribucion: sirve tambien para el motor. Corriendo (run): de Female 1 entran C03_Run (5,2 a 5,4 m/s), C05_WalkToRun, C18_RunChangeDirection, C04_RunToWalk1 y C02_RunToStand. Quedan afuera C13, C14 y C15 (la punta del pie queda de 3,4 a 4,4 cm debajo del piso aun nivelando), C11, C12, C16 y C17 (saltos de la captura de 5,7 a 7,9 cm) y C27 (arranca agachada).",
+  "levelFloor": true
+}

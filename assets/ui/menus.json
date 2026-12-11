@@ -1,0 +1,141 @@
+{
+  "format": "bv-ui-1",
+  "_comment": "Pantallas de la pausa (UiScreens del motor). Los textos son claves de textos_<idioma>.json; los valores y las acciones los pone el juego (bind y onAction en main.cpp).",
+  "screens": {
+    "pausa": {
+      "title": "pausa.titulo",
+      "back": "cerrar",
+      "items": [
+        {
+          "type": "button",
+          "text": "pausa.continuar",
+          "icon": "continuar",
+          "action": "cerrar"
+        },
+        {
+          "type": "button",
+          "text": "pausa.lugares",
+          "icon": "lugar",
+          "value": "lugares_cantidad",
+          "action": "abrir:lugares"
+        },
+        {
+          "type": "button",
+          "text": "pausa.guardar",
+          "action": "abrir:guardar"
+        },
+        {
+          "type": "button",
+          "text": "pausa.cargar",
+          "action": "abrir:cargar"
+        },
+        {
+          "type": "button",
+          "text": "pausa.opciones",
+          "icon": "opciones",
+          "action": "abrir:opciones"
+        },
+        {
+          "type": "button",
+          "text": "pausa.salir",
+          "icon": "salir",
+          "action": "salir",
+          "platform": "pc"
+        }
+      ]
+    },
+    "lugares": {
+      "title": "lugares.titulo",
+      "items": [
+        {
+          "type": "list",
+          "source": "lugares",
+          "icon": "lugar",
+          "action": "ir_a_lugar"
+        }
+      ]
+    },
+    "guardar": {
+      "title": "guardar.titulo",
+      "items": [
+        {
+          "type": "list",
+          "source": "ranuras",
+          "action": "guardar"
+        }
+      ]
+    },
+    "cargar": {
+      "title": "cargar.titulo",
+      "items": [
+        {
+          "type": "list",
+          "source": "partidas",
+          "action": "cargar"
+        }
+      ]
+    },
+    "opciones": {
+      "title": "opciones.titulo",
+      "items": [
+        {
+          "type": "toggle",
+          "text": "opciones.lluvia",
+          "bind": "lluvia"
+        },
+        {
+          "type": "slider",
+          "text": "opciones.hora",
+          "bind": "hora",
+          "min": 0,
+          "max": 23.75,
+          "step": 0.25
+        },
+        {
+          "type": "toggle",
+          "text": "opciones.hora_sola",
+          "bind": "hora_sola"
+        },
+        {
+          "type": "slider",
+          "text": "opciones.volumen",
+          "bind": "volumen",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "if": "hay_sonido"
+        },
+        {
+          "type": "choice",
+          "text": "opciones.idioma",
+          "bind": "idioma"
+        },
+        {
+          "type": "button",
+          "text": "opciones.controles",
+          "action": "abrir:controles"
+        }
+      ]
+    },
+    "controles": {
+      "title": "controles.titulo",
+      "items": [
+        {
+          "type": "button",
+          "text": "controles.ayuda",
+          "value": "controles_estado"
+        },
+        {
+          "type": "list",
+          "source": "controles",
+          "action": "reasignar"
+        },
+        {
+          "type": "button",
+          "text": "controles.restablecer",
+          "action": "controles_restablecer"
+        }
+      ]
+    }
+  }
+}

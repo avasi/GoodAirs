@@ -1,0 +1,32 @@
+{
+  "format": "bv-skeldef-1",
+  "from": "../characters/heroe.json",
+  "roles": {"root": "root", "hips": "pelvis", "head": "Head", "footL": "foot_l", "footR": "foot_r", "ballL": "ball_l", "ballR": "ball_r"},
+  "virtual": [
+    {"name": "ik_foot_l", "parent": "root", "at": "foot_l"},
+    {"name": "ik_foot_r", "parent": "root", "at": "foot_r"},
+    {"name": "ik_hand_l", "parent": "root", "at": "hand_l"},
+    {"name": "ik_hand_r", "parent": "root", "at": "hand_r"}
+  ],
+  "bodies": [
+    {"joint": "pelvis", "shape": "box", "to": "spine_01", "half": [0.15, 0.07, 0.10], "mass": 11.0},
+    {"joint": "spine_01", "shape": "box", "to": "spine_02", "half": [0.14, 0.06, 0.09], "mass": 8.0, "limit": [22, 15, -18, 18], "center": [16, 0]},
+    {"joint": "spine_02", "shape": "box", "to": "spine_03", "half": [0.15, 0.07, 0.10], "mass": 8.0, "limit": [18, 12, -12, 12], "center": [7, 0]},
+    {"joint": "spine_03", "shape": "box", "to": "neck_01", "half": [0.17, 0.11, 0.11], "mass": 9.0, "limit": [22, 15, -18, 18], "center": [18, 0]},
+    {"joint": "Head", "shape": "sphere", "length": 0.18, "radius": 0.10, "mass": 5.5, "limit": [45, 45, -75, 85], "center": [-8, -4]},
+    {"joint": "clavicle_l", "shape": "capsule", "to": "upperarm_l", "radius": 0.05, "mass": 1.5, "limit": [12, 16, -30, 18], "center": [-8, -34]},
+    {"joint": "upperarm_l", "shape": "capsule", "to": "lowerarm_l", "radius": 0.045, "mass": 2.1, "limit": [130, 130, -178, 178], "center": [50, 55]},
+    {"joint": "lowerarm_l", "shape": "capsule", "to": "hand_l", "radius": 0.038, "mass": 1.2, "limit": [90, 60, -40, 90], "center": [-56, 0]},
+    {"joint": "hand_l", "shape": "box", "to": "middle_01_l", "half": [0.045, 0.05, 0.015], "mass": 0.5, "limit": [60, 75, -40, 40], "center": [0, 0]},
+    {"joint": "clavicle_r", "shape": "capsule", "to": "upperarm_r", "radius": 0.05, "mass": 1.5, "limit": [12, 16, -18, 30], "center": [-10, 36]},
+    {"joint": "upperarm_r", "shape": "capsule", "to": "lowerarm_r", "radius": 0.045, "mass": 2.1, "limit": [130, 130, -178, 178], "center": [-50, 55]},
+    {"joint": "lowerarm_r", "shape": "capsule", "to": "hand_r", "radius": 0.038, "mass": 1.2, "limit": [90, 60, -90, 40], "center": [56, 0]},
+    {"joint": "hand_r", "shape": "box", "to": "middle_01_r", "half": [0.045, 0.05, 0.015], "mass": 0.5, "limit": [60, 75, -40, 40], "center": [0, 0]},
+    {"joint": "thigh_l", "shape": "capsule", "to": "calf_l", "radius": 0.075, "mass": 7.5, "limit": [80, 40, -40, 40], "center": [-25, 0]},
+    {"joint": "calf_l", "shape": "capsule", "to": "foot_l", "radius": 0.055, "mass": 3.5, "limit": [80, 30, -25, 25], "center": [66, 0]},
+    {"joint": "foot_l", "shape": "box", "to": "ball_l", "half": [0.045, 0.08, 0.035], "mass": 1.0, "limit": [45, 48, -35, 35], "center": [5, 0]},
+    {"joint": "thigh_r", "shape": "capsule", "to": "calf_r", "radius": 0.075, "mass": 7.5, "limit": [80, 40, -40, 40], "center": [-25, 0]},
+    {"joint": "calf_r", "shape": "capsule", "to": "foot_r", "radius": 0.055, "mass": 3.5, "limit": [80, 30, -25, 25], "center": [66, 0]},
+    {"joint": "foot_r", "shape": "box", "to": "ball_r", "half": [0.045, 0.08, 0.035], "mass": 1.0, "limit": [45, 48, -35, 35], "center": [5, 0]}
+  ]
+}

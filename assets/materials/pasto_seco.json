@@ -1,0 +1,46 @@
+{
+  "recommendedTileSizeMeters": 1.6,
+  "bladePalette": {
+    "colorSpace": "linear",
+    "base": [
+      0.1301,
+      0.1878,
+      0.0273
+    ],
+    "tip": [
+      0.1573,
+      0.2357,
+      0.0356
+    ],
+    "dry": [
+      0.402,
+      0.3231,
+      0.0844
+    ],
+    "dead": [
+      0.305,
+      0.2086,
+      0.0802
+    ],
+    "deadRatio": 0.16,
+    "note": "Para GroundCover: struct GrassPalette de grass_shared.wgsl"
+  },
+  "groundCover": {
+    "bladeHeightMeters": [
+      0.08,
+      0.22
+    ],
+    "bladeWidthMeters": [
+      0.003,
+      0.006
+    ],
+    "densityPerM2": 500,
+    "clumping": 0.6
+  },
+  "source": "grass_dry_s11 (tools/sources/pasto)",
+  "meanAlbedo": [
+    0.1579,
+    0.1621,
+    0.0375
+  ]
+}

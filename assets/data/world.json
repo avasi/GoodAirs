@@ -1,0 +1,264 @@
+{
+  "comment": "Mapa del juego. BAIRES sale de game/maps_src/baires.json (lo exporta game/maps_src/caba_design.py, el diseño de la ciudad) con tools/map_generate.py. Lugares iconicos (tools/prop_cook.py): la Casa Rosada (pink_house) y el Obelisco (obelisk). El escaneo LiDAR viejo de la Casa Rosada quedo en game/props_src/casa_rosada_lidar. \"places\": lugares del menu \"Ir a...\" de la pagina (at: x, y, z; heading: 0 norte, 90 este); las estaciones del tren y los lugares de cada modelo (\"places\" de tools/prop_cook.py, por ejemplo los TP_ de la Casa Rosada) se suman solos. \"weaponCases\": cajas de armas en el piso (WeaponCases): gun (rifle o pistol), spawnOffset (derecha, arriba, adelante desde donde arranca el jugador; heading en grados relativo a la calle) o at con heading del mapa. \"policeBodies\": cuerpos de gente.json que salen de policia, con el uniforme gente_policia_<atlas>.png (game/tools/police_uniform.py). \"moneyStacks\": fajos de billetes en el piso (Money): amount, spawnOffset (derecha, arriba, adelante desde el arranque) o at, heading en grados; se agarran pasando por encima. \"jets\": cazas F-16 del aeroparque (Jets): at [x, z] centro de la fila, heading direccion de la fila y face hacia donde miran (grados, 0 = +Z del mundo, 90 = +X), count, spacing en metros.",
+  "map": "maps/baires.json",
+  "landmarks": [
+    "landmarks/obelisk.json"
+  ],
+  "places": [
+    {
+      "name": "Obelisco",
+      "at": [
+        0,
+        0.3,
+        30
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Plaza de Mayo",
+      "at": [
+        430.0,
+        0.3,
+        75.0
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Congreso",
+      "at": [
+        -645.0,
+        0.3,
+        134.2
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Retiro",
+      "at": [
+        395.4,
+        0.3,
+        -683.9
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Puerto Madero (casino)",
+      "at": [
+        622.0,
+        0.3,
+        -470.0
+      ],
+      "heading": 0
+    },
+    {
+      "name": "La Boca",
+      "at": [
+        244.7,
+        0.3,
+        864.3
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Recoleta",
+      "at": [
+        -178.3,
+        0.3,
+        -939.9
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Palermo (Monumental)",
+      "at": [
+        -880.0,
+        0.3,
+        -1571.7
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Barrio Chino",
+      "at": [
+        -1357.3,
+        0.3,
+        -1258.3
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Villa 31",
+      "at": [
+        475.8,
+        0.3,
+        -977.2
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Conurbano oeste",
+      "at": [
+        -1794.8,
+        0.3,
+        -608.0
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Aeroparque (cazas)",
+      "at": [
+        675.2,
+        1.0,
+        -1193.3
+      ],
+      "heading": 0
+    }
+  ],
+  "repairShops": [
+    {
+      "name": "Chapa y Pintura Los Hermanos Turbio",
+      "at": [
+        -707.8,
+        0.3,
+        455.1
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Tuneo Palermo Jolivud",
+      "at": [
+        -862.1,
+        0.3,
+        -1285.5
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Chapería Belgrano Fino",
+      "at": [
+        -1489.6,
+        0.3,
+        -1235.5
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Pintura Express El Camaleón",
+      "at": [
+        741.5,
+        0.3,
+        909.2
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Taller Pintó la Policía",
+      "at": [
+        -1382.0,
+        0.3,
+        1199.4
+      ],
+      "heading": 0
+    },
+    {
+      "name": "Taller El Burro Arrancó",
+      "at": [
+        505.2,
+        0.3,
+        -450.0
+      ],
+      "heading": 0
+    }
+  ],
+  "busLines": [
+    {
+      "comment": "Recorridos de colectivo (Traffic::addStreetLine): vuelta por la calle con ese nombre, con count unidades repartidas. paint (sRGB 0..1, opcional) pisa el color de base del ploteo del modelo. maxSpeed en km/h; paradas cada stopEvery metros de dwell segundos (abre la puerta de pasajeros). \"stops\": \"stations\" para en las estaciones del Metrobus del mapa.",
+      "name": "Metrobus 9 de Julio",
+      "street": "Metrobús 9 de Julio",
+      "model": "agreste_sudestada",
+      "skin": "ciudad",
+      "count": 4,
+      "maxSpeed": 45,
+      "dwell": 10,
+      "stops": "stations"
+    }
+  ],
+  "weaponCases": [
+    {
+      "gun": "rifle",
+      "heading": 180,
+      "spawnOffset": [
+        5.0,
+        0,
+        3.8
+      ]
+    }
+  ],
+  "policeBodies": [
+    "eric_rigged_001"
+  ],
+  "moneyStacks": [
+    {
+      "amount": 2000,
+      "spawnOffset": [
+        3.5,
+        0,
+        2.0
+      ],
+      "heading": 20
+    },
+    {
+      "amount": 3000,
+      "spawnOffset": [
+        2.5,
+        0,
+        3.0
+      ],
+      "heading": -35
+    },
+    {
+      "amount": 5000,
+      "spawnOffset": [
+        6.5,
+        0,
+        2.5
+      ],
+      "heading": 70
+    },
+    {
+      "amount": 1500,
+      "spawnOffset": [
+        7.0,
+        0,
+        5.5
+      ],
+      "heading": 10
+    },
+    {
+      "amount": 10000,
+      "spawnOffset": [
+        3.0,
+        0,
+        6.0
+      ],
+      "heading": -60
+    }
+  ],
+  "jets": {
+    "at": [
+      662.0,
+      -1231.1
+    ],
+    "heading": 289.1,
+    "face": 199.1,
+    "count": 6,
+    "spacing": 12.0,
+    "runway": [
+      685.0,
+      -1165.0,
+      475.0,
+      -1770.0,
+      44.0
+    ]
+  }
+}

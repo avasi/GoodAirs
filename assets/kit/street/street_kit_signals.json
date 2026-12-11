@@ -1,0 +1,713 @@
+{
+ "format": "bv-signalkit-1",
+ "units": "metros, ejes del motor (y arriba)",
+ "how": "pick a post mount, put a bracket with its clamp on it (origin = clamp centre, clamp axis along the mount axis, free yaw round it), then put one head on each slot (head origin = attach; align forward and up)",
+ "bracketHeights": "the two arms of a pole bracket sit just above and below the head: +-0.397 m for the vehicular bracket, +-0.327 m for the pedestrian one, so stacked brackets on one post need their centres at least 0.80 m apart (vehicular over pedestrian: 0.76 m)",
+ "posts": {
+  "trafficlight_polestraight": {
+   "origin": "base",
+   "mounts": [
+    {
+     "name": "post",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "radius": 0.072,
+     "coat": "rough coating 5 mm thick up to z 2.8",
+     "z_min": 2.1,
+     "z_max": 3.3
+    }
+   ]
+  },
+  "trafficlight_polearm": {
+   "origin": "base",
+   "mounts": [
+    {
+     "name": "post",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "radius": 0.072,
+     "coat": "rough coating 5 mm thick up to z 2.8",
+     "z_min": 2.1,
+     "z_max": 4.6
+    },
+    {
+     "name": "arm_tip",
+     "pos": [
+      5.0669,
+      6.5936,
+      0
+     ],
+     "axis": [
+      0.9976,
+      0.0698,
+      0
+     ],
+     "radius": 0.045,
+     "note": "centre of the last 12 cm of the arm; use SM_TrafficLight_BracketArmTip"
+    },
+    {
+     "name": "arm_run",
+     "pos": [
+      5.1267,
+      6.5978,
+      0
+     ],
+     "axis": [
+      0.9976,
+      0.0698,
+      0
+     ],
+     "radius_min": 0.045,
+     "radius_max": 0.058,
+     "s_min": -2.6,
+     "s_max": -0.06,
+     "note": "along the arm, s in metres from pos along axis (negative = back towards the post); the arm tapers, the collar fits the last 2.6 m"
+    }
+   ]
+  },
+  "trafficlight_polearmstraight": {
+   "origin": "base",
+   "mounts": [
+    {
+     "name": "post",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "radius": 0.072,
+     "coat": "rough coating 5 mm thick up to z 2.95",
+     "z_min": 2.1,
+     "z_max": 3.1
+    },
+    {
+     "name": "arm_tip",
+     "pos": [
+      4.4514,
+      5.92,
+      0
+     ],
+     "axis": [
+      0.866,
+      0.5,
+      0
+     ],
+     "radius": 0.042,
+     "note": "use SM_TrafficLight_BracketArmTip"
+    },
+    {
+     "name": "arm_run",
+     "pos": [
+      4.5033,
+      5.95,
+      0
+     ],
+     "axis": [
+      0.866,
+      0.5,
+      0
+     ],
+     "radius_min": 0.042,
+     "radius_max": 0.058,
+     "s_min": -4.5,
+     "s_max": -0.06
+    }
+   ]
+  }
+ },
+ "brackets": {
+  "trafficlight_bracketpolevehicle1": {
+   "origin": "clamp centre",
+   "layout": "one head beside the post, looking across the arms",
+   "for_head": "SM_TrafficLight_HeadVehicle3x200",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.072,
+      0,
+      -0.0
+     ],
+     "forward": [
+      0.0,
+      0,
+      1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpolevehicle2": {
+   "origin": "clamp centre",
+   "layout": "two heads back to back with the post between them, each looking away from the post",
+   "for_head": "SM_TrafficLight_HeadVehicle3x200",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.187,
+      0,
+      0.26
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      -0.187,
+      0,
+      -0.26
+     ],
+     "forward": [
+      -1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpolevehicle2corner": {
+   "origin": "clamp centre",
+   "layout": "two heads with their backs to the post, 90 degrees apart",
+   "for_head": "SM_TrafficLight_HeadVehicle3x200",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.187,
+      0,
+      0.26
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      0.26,
+      0,
+      -0.187
+     ],
+     "forward": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpolevehicle3": {
+   "origin": "clamp centre",
+   "layout": "three heads with their backs to the post, at 0, 90 and 180 degrees",
+   "for_head": "SM_TrafficLight_HeadVehicle3x200",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.187,
+      0,
+      0.26
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      0.26,
+      0,
+      -0.187
+     ],
+     "forward": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      -0.187,
+      0,
+      -0.26
+     ],
+     "forward": [
+      -1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpoleped1": {
+   "origin": "clamp centre",
+   "layout": "one head beside the post, looking across the arms",
+   "for_head": "SM_TrafficLight_HeadPedFigure2 or SM_TrafficLight_HeadPedCountdown",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.072,
+      0,
+      -0.0
+     ],
+     "forward": [
+      0.0,
+      0,
+      1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpoleped2": {
+   "origin": "clamp centre",
+   "layout": "two heads back to back with the post between them, each looking away from the post",
+   "for_head": "SM_TrafficLight_HeadPedFigure2 or SM_TrafficLight_HeadPedCountdown",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.192,
+      0,
+      0.27
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      -0.192,
+      0,
+      -0.27
+     ],
+     "forward": [
+      -1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpoleped2corner": {
+   "origin": "clamp centre",
+   "layout": "two heads with their backs to the post, 90 degrees apart",
+   "for_head": "SM_TrafficLight_HeadPedFigure2 or SM_TrafficLight_HeadPedCountdown",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.192,
+      0,
+      0.27
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      0.27,
+      0,
+      -0.192
+     ],
+     "forward": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketpoleped3": {
+   "origin": "clamp centre",
+   "layout": "three heads with their backs to the post, at 0, 90 and 180 degrees",
+   "for_head": "SM_TrafficLight_HeadPedFigure2 or SM_TrafficLight_HeadPedCountdown",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "radius_min": 0.072,
+    "radius_max": 0.078
+   },
+   "slots": [
+    {
+     "pos": [
+      0.192,
+      0,
+      0.27
+     ],
+     "forward": [
+      1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      0.27,
+      0,
+      -0.192
+     ],
+     "forward": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "pos": [
+      -0.192,
+      0,
+      -0.27
+     ],
+     "forward": [
+      -1.0,
+      0,
+      -0.0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "trafficlight_bracketarmtip": {
+   "origin": "clamp centre",
+   "for_head": "SM_TrafficLight_HeadVehicle3x200",
+   "clamp": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius_min": 0.042,
+    "radius_max": 0.056
+   },
+   "slots": [
+    {
+     "pos": [
+      -0.22,
+      -0.25,
+      0.14
+     ],
+     "forward": [
+      0,
+      0,
+      1
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "note": "the head hangs plumb: on an inclined arm turn the bracket so its axis follows the arm, but keep the head upright (world up) at clamp position + slot pos; yaw the pair round world Z to aim the head"
+  }
+ },
+ "heads": {
+  "trafficlight_headvehicle3x200": {
+   "attach": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ]
+   },
+   "housing_centre": [
+    0.26,
+    0,
+    0
+   ],
+   "height": 0.75,
+   "lights": [
+    "M_Signal_Red",
+    "M_Signal_Amber",
+    "M_Signal_Green"
+   ]
+  },
+  "trafficlight_headpedfigure2": {
+   "attach": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ]
+   },
+   "housing_centre": [
+    0.27,
+    0,
+    0
+   ],
+   "height": 0.6,
+   "lights": [
+    "M_Signal_PedStop",
+    "M_Signal_CountTens",
+    "M_Signal_CountUnits"
+   ],
+   "note": "same head as HeadPedCountdown, shipped showing the walking figure"
+  },
+  "trafficlight_headpedcountdown": {
+   "attach": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "forward": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ]
+   },
+   "housing_centre": [
+    0.27,
+    0,
+    0
+   ],
+   "height": 0.6,
+   "lights": [
+    "M_Signal_PedStop",
+    "M_Signal_CountTens",
+    "M_Signal_CountUnits"
+   ],
+   "note": "the countdown needs two digits, so its lens is two quads with their own materials instead of the single M_Signal_Count; see the countdown key"
+  }
+ }
+}

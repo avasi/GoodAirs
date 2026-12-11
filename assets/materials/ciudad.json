@@ -1,0 +1,15 @@
+{
+  "format": "bv-materials-1",
+  "shader": "ciudad.wgsl.txt",
+  "surfaces": [
+    {"kind": 0, "name": "liso", "texture": "hormigon", "metersPerTile": 3.0, "strength": 0.35},
+    {"kind": 1, "function": "bv_mat_fachada", "name": "fachada", "texture": "revoque", "metersPerTile": 2.5},
+    {"kind": 10, "function": "bv_mat_fachada", "name": "fachada de ladrillo", "texture": "ladrillo", "metersPerTile": 2.0},
+    {"kind": 2, "function": "bv_mat_asfalto", "name": "asfalto", "texture": "asfalto", "metersPerTile": 4.0},
+    {"kind": 3, "function": "bv_mat_baldosa", "name": "baldosa", "texture": "baldosa", "metersPerTile": 0.8},
+    {"kind": 4, "name": "pintura de calle", "texture": "asfalto", "metersPerTile": 4.0, "strength": 0.6},
+    {"kind": 11, "name": "pasto de plazas y parques", "texture": "pasto", "metersPerTile": 1.6, "strength": 1.0, "deformable": true,
+     "groundCover": {"lush": "pasto", "dry": "pasto_seco"}}
+  ],
+  "slots": ["interior_1", "interior_2", "interior_3"]
+}

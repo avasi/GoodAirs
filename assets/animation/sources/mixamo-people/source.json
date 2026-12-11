@@ -1,0 +1,23 @@
+{
+  "format": "bv-animsource-1",
+  "name": "Adobe Mixamo",
+  "url": "https://www.mixamo.com/",
+  "license": "LicenseRef-Adobe-Mixamo",
+  "attribution": "Animations from Adobe Mixamo (mixamo.com).",
+  "allowPublicBuild": true,
+  "allowEngineRedistribution": false,
+  "allowAiProcessing": false,
+  "files": "*.fbx",
+  "units": 1.0,
+  "up": "+y",
+  "forward": "+z",
+  "skeletonMap": "skeleton_map.json",
+  "mirror": false,
+  "rootSmooth": 0.0,
+  "precision": 0.001,
+  "sampleRate": 60,
+  "run": [
+    "*"
+  ],
+  "notes": "Reacciones a un tiro de Mixamo para la gente (people/people.vskel): Hit_Reaction, Hit_Reaction_1, Hit_Reaction_8 y Walking_Hit_Reaction, bajadas por Andy con su cuenta. Son gestos sueltos, no locomocion: no entran en la base de motion matching y no se les pide postura de caminata (run: todos). El lector de FBX ya deja todo en metros (units 1). Mixamo deja usar las animaciones dentro de un juego que se vende, pero no repartirlas sueltas: van solo en los datos del juego, no con el motor."
+}

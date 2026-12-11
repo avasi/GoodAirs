@@ -1,0 +1,13 @@
+{
+  "format": "bv-behaviors-1",
+  "comment": "Comportamientos del ragdoll activo del protagonista (bv/physics/RagdollBehavior.h). Distancias en metros y tiempos en segundos para el cuerpo a escala 1; angulos en grados; fuerzas de 0 a 1.",
+  "bones": {"spine": "spine_01", "chest": "spine_03", "head": "Head",
+            "armL": "upperarm_l", "forearmL": "lowerarm_l", "handL": "hand_l", "armR": "upperarm_r", "forearmR": "lowerarm_r", "handR": "hand_r",
+            "thighL": "thigh_l", "calfL": "calf_l", "footL": "foot_l", "thighR": "thigh_r", "calfR": "calf_r", "footR": "foot_r"},
+  "balance": {"supportRadius": 0.09, "stepTime": 0.24, "maxStep": 0.75, "maxSteps": 4, "leanPerSpeed": 0.12, "maxLean": 0.38, "ankleGain": 1.5, "settleSpeed": 0.18, "walkCarry": 0.6},
+  "stagger": {"upperStrength": 0.28, "woundImpulseScale": 1.43, "woundKick": 0.36, "woundKickTime": 0.45, "woundArmStrength": 0.9, "woundedFallMin": 1.2, "woundedFallMax": 1.55, "woundHold": 0.5, "limpTime": 3.0, "limpDip": 0.05, "limpLean": 0.10},
+  "fall": {"armStrength": 0.65, "spineStrength": 0.35, "legStrength": 0.25, "reach": 0.52, "buckleKnee": 80},
+  "car": {"strength": 0.4, "fold": 20},
+  "ground": {"writheSeconds": 5.0, "writheStrength": 0.3, "writhePeriod": 1.4},
+  "getUp": {"curl": 0.6, "rise": 0.9, "stand": 1.0, "after": 1.2, "squatHeight": 0.5, "squatLean": 40}
+}

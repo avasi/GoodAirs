@@ -1,0 +1,50 @@
+{
+  "format": "bv-animgraph-2",
+  "comment": "Personajes de a pie (jugador y peatones). Los clips son los del asset; el largo de paso de cada andar lo trae cada cuerpo (stride_walk...). Las transiciones se inercializan (\"crossfade\" vuelve a la mezcla de antes). Ver docs/FORMATS.md.",
+  "transitionMode": "inertialize",
+  "parameters": {"speed": 0, "grounded": true, "swimming": false, "down": false, "talking": 0, "seated": false},
+  "layers": [
+    {
+      "name": "base",
+      "initial": "locomotion",
+      "states": {
+        "locomotion": {"blend": {"param": "speed", "points": [
+          {"clip": "idle", "at": 0, "stride": 0},
+          {"clip": "walk"},
+          {"clip": "jog"},
+          {"clip": "run"}
+        ]}},
+        "air": {"clip": "air"},
+        "swim": {"blend": {"param": "speed", "points": [
+          {"clip": "swim_idle", "at": 0, "stride": 0},
+          {"clip": "swim", "at": 1.3, "stride": 0}
+        ]}},
+        "down": {"clip": "death", "loop": false},
+        "seated": {"clip": "drive"}
+      },
+      "transitions": [
+        {"from": "*", "to": "down", "when": "down", "blend": 0.15},
+        {"from": "down", "to": "locomotion", "when": "!down", "blend": 0.35},
+        {"from": "*", "to": "seated", "when": "seated && !down", "blend": 0.25},
+        {"from": "seated", "to": "locomotion", "when": "!seated", "blend": 0.3},
+        {"from": "*", "to": "swim", "when": "swimming && !down", "blend": 0.4},
+        {"from": "swim", "to": "locomotion", "when": "!swimming", "blend": 0.3},
+        {"from": "locomotion", "to": "air", "when": "!grounded", "blend": 0.15},
+        {"from": "air", "to": "locomotion", "when": "grounded", "blend": 0.12}
+      ]
+    },
+    {
+      "name": "gestures",
+      "comment": "De la columna para arriba: gesticular hablando mientras las piernas siguen en lo suyo. El primer hueso de la columna toma la mitad (depth 2) para que el corte no se note.",
+      "mask": [{"bone": "Spine1", "depth": 2}, {"bone": "spine_02", "depth": 2}, {"bone": "spine.002", "depth": 2}],
+      "weight": "talking",
+      "initial": "talk",
+      "states": {"talk": {"clip": "talk"}}
+    }
+  ],
+  "events": [
+    {"clip": "walk", "at": [0.0, 0.5], "name": "footstep"},
+    {"clip": "jog", "at": [0.0, 0.5], "name": "footstep"},
+    {"clip": "run", "at": [0.0, 0.5], "name": "footstep"}
+  ]
+}

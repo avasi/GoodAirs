@@ -1,0 +1,183 @@
+{
+  "format": "bv-matchdb-1",
+  "comment": "Locomocion de la gente de la calle (22 huesos). De ACCAD (Female 1): quieto, arrancar, frenar y caminar doblando a 45, 90 y 135 grados para cada lado, a 1,0 a 1,2 m/s. De CMU: caminar del sujeto 104 (0,9 a 1,1 m/s) y caminar rapido del 132 (1,55 a 1,75). Carreras de ACCAD (Female 1, la misma actriz de las caminatas): correr a 5,3 m/s, arrancar a correr desde parada (despues de frenar para cambiar de direccion), de parada a caminar y a correr, y de correr a caminar y a parar. Trotes y carreras de CMU, de 2,0 a 4,1 m/s: del sujeto 16, trote derecho y doblando 30 y 90 grados, carrera a 4 m/s derecha y doblando, acelerar de 1 a 4,2 y frenar de 3,1 a 0; del sujeto 35, carrera derecha a 3,0 a 3,4. CMU va solo en el juego: esta base no se reparte con el motor ni con los ejemplos.",
+  "skeleton": "people.vskel",
+  "rate": 30,
+  "mirror": true,
+  "weights": {
+    "feet": 0.75,
+    "feetVelocity": 1.0,
+    "hipVelocity": 1.0,
+    "trajectory": 1.0,
+    "direction": 1.5
+  },
+  "clips": [
+    {
+      "file": "clips/accad/Female1_A01_Stand.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B01_StandToWalk.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B02_WalkToStandT2.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B09_WalkTurnLeft90.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B10_WalkTurnLeft45.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B11_WalkTurnLeft135.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B12_WalkTurnRight90.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B13_WalkTurnRight45.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B14_WalkTurnRight135.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_B16_WalkTurnChangeDirection.vanim"
+    },
+    {
+      "file": "clips/accad/Female1_C02_RunToStand.vanim",
+      "extend": true,
+      "ranges": [
+        [
+          0,
+          3.5
+        ]
+      ]
+    },
+    {
+      "file": "clips/accad/Female1_C03_Run.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/accad/Female1_C04_RunToWalk1.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/accad/Female1_C05_WalkToRun.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/accad/Female1_C18_RunChangeDirection.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/104_19.vanim"
+    },
+    {
+      "file": "clips/cmu/104_22.vanim"
+    },
+    {
+      "file": "clips/cmu/104_27.vanim"
+    },
+    {
+      "file": "clips/cmu/132_17.vanim"
+    },
+    {
+      "file": "clips/cmu/132_18.vanim"
+    },
+    {
+      "file": "clips/cmu/132_19.vanim"
+    },
+    {
+      "file": "clips/cmu/132_20.vanim"
+    },
+    {
+      "file": "clips/cmu/132_21.vanim"
+    },
+    {
+      "file": "clips/cmu/132_22.vanim"
+    },
+    {
+      "file": "clips/cmu/16_35.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_36.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_37.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_38.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_39.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_41.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_42.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_43.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_44.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_45.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_46.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_48.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_51.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_53.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_55.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/16_57.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/35_18.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/35_19.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/35_20.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/35_23.vanim",
+      "extend": true
+    },
+    {
+      "file": "clips/cmu/35_24.vanim",
+      "extend": true
+    }
+  ]
+}

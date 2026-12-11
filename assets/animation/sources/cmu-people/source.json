@@ -1,0 +1,26 @@
+{
+  "format": "bv-animsource-1",
+  "name": "CMU Graphics Lab Motion Capture Database",
+  "url": "http://mocap.cs.cmu.edu/",
+  "license": "LicenseRef-CMU-Mocap",
+  "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+  "allowPublicBuild": true,
+  "allowEngineRedistribution": false,
+  "allowAiProcessing": true,
+  "files": "*.bvh",
+  "units": 0.056444,
+  "up": "+y",
+  "forward": "+z",
+  "skeletonMap": "skeleton_map.json",
+  "mirror": false,
+  "rootSmooth": 0.2,
+  "precision": 0.001,
+  "notes": "Caminatas de CMU para la gente (people/people.vskel, 22 huesos con nombres de Mixamo). Solo sujetos 104 y 132: pasan el control de postura (anim-cook check) y no traen saltos de la captura. Los sujetos 16 y 35 no estiran la rodilla y el 105 trae saltos de 7 a 10 cm en la punta del pie. toeHeight 0,06: con eso la punta mas baja de cada caminata queda entre -2,4 y 0,8 cm (el hueso de la punta de CMU va en la base de los dedos y el reposo trae las piernas abiertas). La base original viene en ASF/AMC; se usa la conversion a BVH de Bruce Hahne (cgspeed), a la que remite la pagina de CMU: nombres de MotionBuilder, 120 cuadros por segundo (se cocina a 60), unidades de 5,6444 cm, primer cuadro en pose T. La licencia permite incluir los datos en productos que se venden pero no revenderlos, tampoco convertidos: por eso no van con el motor. Trotes y carreras (run): del sujeto 16, trote de 2,5 a 2,9 m/s derecho (16_35, 16_36), doblando 30 grados (16_37, 16_38, 16_39) y 90 (16_41 a 16_44), carrera a 4 m/s derecha (16_45, 16_46) y doblando 27 grados (16_48), carrera doblando 85 y 68 grados (16_51, 16_53), acelerar de 1 a 4,2 m/s (16_55) y frenar de 3,1 a 0 (16_57); del sujeto 35, carrera derecha de 3,0 a 3,4 m/s (35_18, 35_19, 35_20, 35_23, 35_24). Lo mas rapido que hay en los sujetos 9, 16 y 35 es 4,1 m/s. Quedaron afuera las tomas con saltos de la captura de mas de 5 cm en un pie o una rodilla (16_40, 16_49, 16_50, 16_52, 16_54, 16_56) y el sujeto 9 (3,3 a 3,5 m/s, lo mismo que cubre el 35, con saltos en la rodilla izquierda en la mitad de las tomas).",
+  "sampleRate": 60,
+  "skipFrames": 1,
+  "toeHeight": 0.06,
+  "run": [
+    "16_*",
+    "35_*"
+  ]
+}

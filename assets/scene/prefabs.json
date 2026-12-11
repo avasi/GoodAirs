@@ -1,0 +1,44 @@
+{
+  "format": "bv-prefabs-1",
+  "comment": "Grupos de luces: 0 siempre prendidas, 1 faroles y vidrieras (de noche), 2 luces de autos (cada auto prende las suyas).",
+  "prefabs": {
+    "farol": {
+      "components": {
+        "light": {"direction": [0, -1, 0], "spot": [68, 40], "group": 1, "maxDistance": 230}
+      }
+    },
+    "vidriera": {
+      "components": {
+        "light": {"group": 1, "maxDistance": 230}
+      }
+    },
+    "auto": {
+      "children": [
+        {
+          "name": "faro",
+          "comment": "Optica izquierda: tira sombra. La derecha (faro 2) no, para no duplicar el costo.",
+          "position": [0.62, 0.1, 2.4],
+          "components": {
+            "light": {"color": [1, 0.95, 0.85], "intensity": 220, "radius": 42, "direction": [0, -0.12, 1],
+                      "spot": [30, 14], "castsShadows": true, "group": 2, "scale": 0}
+          }
+        },
+        {
+          "name": "faro 2",
+          "position": [-0.62, 0.1, 2.4],
+          "components": {
+            "light": {"color": [1, 0.95, 0.85], "intensity": 220, "radius": 42, "direction": [0, -0.12, 1],
+                      "spot": [30, 14], "group": 2, "scale": 0}
+          }
+        },
+        {
+          "name": "luz trasera",
+          "position": [0, 0, -2.9],
+          "components": {
+            "light": {"color": [1, 0.05, 0.02], "intensity": 0.35, "radius": 4, "group": 2, "scale": 0}
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format": "bv-skelmap-1",
+  "hips": {
+    "source": "Hips",
+    "target": "Hips"
+  },
+  "bones": [
+    {
+      "source": "Hips",
+      "target": "Hips",
+      "aim": "Spine"
+    },
+    {
+      "source": "Chest",
+      "target": "Spine",
+      "aim": "Spine1"
+    },
+    {
+      "source": "Chest2",
+      "target": "Spine1",
+      "aim": "Spine2"
+    },
+    {
+      "source": "Chest4",
+      "target": "Spine2",
+      "aim": "Neck"
+    },
+    {
+      "source": "Neck",
+      "target": "Neck",
+      "aim": "Head"
+    },
+    {
+      "source": "Head",
+      "target": "Head"
+    },
+    {
+      "source": "LeftCollar",
+      "target": "LeftShoulder",
+      "aim": "LeftArm"
+    },
+    {
+      "source": "LeftShoulder",
+      "target": "LeftArm",
+      "aim": "LeftForeArm"
+    },
+    {
+      "source": "LeftElbow",
+      "target": "LeftForeArm",
+      "aim": "LeftHand"
+    },
+    {
+      "source": "LeftWrist",
+      "target": "LeftHand"
+    },
+    {
+      "source": "RightCollar",
+      "target": "RightShoulder",
+      "aim": "RightArm"
+    },
+    {
+      "source": "RightShoulder",
+      "target": "RightArm",
+      "aim": "RightForeArm"
+    },
+    {
+      "source": "RightElbow",
+      "target": "RightForeArm",
+      "aim": "RightHand"
+    },
+    {
+      "source": "RightWrist",
+      "target": "RightHand"
+    },
+    {
+      "source": "LeftHip",
+      "target": "LeftUpLeg",
+      "aim": "LeftLeg"
+    },
+    {
+      "source": "LeftKnee",
+      "target": "LeftLeg",
+      "aim": "LeftFoot"
+    },
+    {
+      "source": "LeftAnkle",
+      "target": "LeftFoot",
+      "aim": "LeftToeBase"
+    },
+    {
+      "source": "LeftToe",
+      "target": "LeftToeBase"
+    },
+    {
+      "source": "RightHip",
+      "target": "RightUpLeg",
+      "aim": "RightLeg"
+    },
+    {
+      "source": "RightKnee",
+      "target": "RightLeg",
+      "aim": "RightFoot"
+    },
+    {
+      "source": "RightAnkle",
+      "target": "RightFoot",
+      "aim": "RightToeBase"
+    },
+    {
+      "source": "RightToe",
+      "target": "RightToeBase"
+    }
+  ]
+}

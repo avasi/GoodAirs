@@ -1,0 +1,21 @@
+{
+  "format": "bv-animsource-1",
+  "name": "CMU Graphics Lab Motion Capture Database",
+  "url": "http://mocap.cs.cmu.edu/",
+  "license": "LicenseRef-CMU-Mocap",
+  "attribution": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+  "allowPublicBuild": true,
+  "allowEngineRedistribution": false,
+  "allowAiProcessing": true,
+  "files": "*.bvh",
+  "units": 0.056444,
+  "up": "+y",
+  "forward": "+z",
+  "skeletonMap": "skeleton_map.json",
+  "mirror": false,
+  "rootSmooth": 0.2,
+  "precision": 0.001,
+  "notes": "La base original viene en ASF/AMC; se usa la conversion a BVH de Bruce Hahne (cgspeed), a la que remite la pagina de CMU. Verificado con los sujetos 111, 114 y 140: nombres de MotionBuilder, 120 cuadros por segundo (se cocina a 60), unidades de 5,6444 cm, reposo con brazos en T y piernas abiertas. La licencia permite incluir los datos en productos que se venden pero no revenderlos, tampoco convertidos: por eso no van con el motor.",
+  "sampleRate": 60,
+  "skipFrames": 1
+}
